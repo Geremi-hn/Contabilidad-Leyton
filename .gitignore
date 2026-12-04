@@ -11,3 +11,15 @@ htmlcov/
 dist/
 build/
 *.egg-info/
+data/contabilidad.db.bak-*
+data/*.bak-*
+
+# Copias de respaldo temporales y accesos directos locales
+*.bak
+*.pre-roles
+*.lnk
+
+# Clones anidados de otros repositorios (no pertenecen a este proyecto)
+/Conta/
+/Contabilidad/
+/Contabilidad1/

@@ -1,0 +1,67 @@
+[
+  {"texto": "Se compra mercaderías por S/ 2,000 añadir IGV en efectivo", "tipo_operacion": "COMPRA_MERCADERIAS"},
+  {"texto": "Adquisición de mercadería al crédito por S/ 3,540 con IGV incluido", "tipo_operacion": "COMPRA_MERCADERIAS"},
+  {"texto": "Se compran materias primas por S/ 1,500 más IGV pagando 50% al contado", "tipo_operacion": "COMPRA_MERCADERIAS"},
+  {"texto": "Compra de suministros diversos para almacén por S/ 800 más IGV", "tipo_operacion": "COMPRA_MERCADERIAS"},
+
+  {"texto": "Se vende mercaderías por S/ 4,000 añadir IGV al contado, costo de ventas S/ 2,200", "tipo_operacion": "VENTA_MERCADERIAS"},
+  {"texto": "Venta de mercaderías a clientes al crédito por S/ 5,900 IGV incluido", "tipo_operacion": "VENTA_MERCADERIAS"},
+  {"texto": "Se venden productos por S/ 3,000 más IGV mitad efectivo y mitad crédito, cuyo costo es 60%", "tipo_operacion": "VENTA_MERCADERIAS"},
+
+  {"texto": "Se determina el consumo de mercaderías con existencias finales de S/ 1,200", "tipo_operacion": "CONSUMO_EXISTENCIAS"},
+  {"texto": "Reconocimiento del costo de ventas del periodo por inventario final de S/ 2,500", "tipo_operacion": "CONSUMO_EXISTENCIAS"},
+  {"texto": "El costo de ventas de las existencias consumidas asciende a S/ 3,100", "tipo_operacion": "CONSUMO_EXISTENCIAS"},
+
+  {"texto": "Se paga la planilla de sueldos del personal por S/ 4,500 en efectivo", "tipo_operacion": "PLANILLA_REMUNERACIONES"},
+  {"texto": "Se devenga la planilla de remuneraciones de trabajadores quedando pendiente de pago por S/ 3,800", "tipo_operacion": "PLANILLA_REMUNERACIONES"},
+  {"texto": "Pago de gratificaciones y salarios a empleados por S/ 2,600 con transferencia", "tipo_operacion": "PLANILLA_REMUNERACIONES"},
+
+  {"texto": "Se obtiene un préstamo bancario por S/ 20,000 depositado en cuenta", "tipo_operacion": "PRESTAMO_RECIBIDO"},
+  {"texto": "El banco nos otorga un financiamiento mediante pagaré por S/ 15,000", "tipo_operacion": "PRESTAMO_RECIBIDO"},
+  {"texto": "Se recibe desembolso de crédito bancario por S/ 12,000", "tipo_operacion": "PRESTAMO_RECIBIDO"},
+
+  {"texto": "Se paga cuota del préstamo bancario: capital S/ 1,000 e intereses S/ 200 en efectivo", "tipo_operacion": "PAGO_PRESTAMO"},
+  {"texto": "Amortización de obligación financiera por S/ 2,500 incluye S/ 300 de intereses", "tipo_operacion": "PAGO_PRESTAMO"},
+  {"texto": "Se cancela pagaré bancario por S/ 5,000 más intereses de S/ 400", "tipo_operacion": "PAGO_PRESTAMO"},
+
+  {"texto": "Se cobra el 60% de las cuentas por cobrar comerciales en efectivo", "tipo_operacion": "COBRO_CXC"},
+  {"texto": "Cobranza de facturas por cobrar a clientes por S/ 3,200 al contado", "tipo_operacion": "COBRO_CXC"},
+  {"texto": "Se recupera el 50% de las letras por cobrar mediante depósito", "tipo_operacion": "COBRO_CXC"},
+
+  {"texto": "Se paga el 40% de las cuentas por pagar a proveedores en efectivo", "tipo_operacion": "PAGO_CXP"},
+  {"texto": "Cancelación de facturas por pagar a proveedores por S/ 2,800 con cheque", "tipo_operacion": "PAGO_CXP"},
+  {"texto": "Se abona el 75% de las letras por pagar pendientes", "tipo_operacion": "PAGO_CXP"},
+
+  {"texto": "Se contrata servicio de publicidad por S/ 600 más IGV al contado", "tipo_operacion": "GASTO_SERVICIOS"},
+  {"texto": "Pago de recibos de luz, agua e internet de oficina por S/ 450 más IGV", "tipo_operacion": "GASTO_SERVICIOS"},
+  {"texto": "Se devenga servicio de mantenimiento y asesoría por S/ 1,200 más IGV al crédito", "tipo_operacion": "GASTO_SERVICIOS"},
+  {"texto": "Pago de flete y transporte de oficina por S/ 350 en efectivo", "tipo_operacion": "GASTO_SERVICIOS"},
+
+  {"texto": "Se registra la depreciación de maquinaria y equipo del periodo por S/ 1,500", "tipo_operacion": "DEPRECIACION_AMORTIZACION"},
+  {"texto": "Provisión por desvalorización de inventarios del ejercicio por S/ 900", "tipo_operacion": "DEPRECIACION_AMORTIZACION"},
+  {"texto": "Estimación de cobranza dudosa del periodo por S/ 700", "tipo_operacion": "DEPRECIACION_AMORTIZACION"},
+
+  {"texto": "Se compra una maquinaria industrial por S/ 10,000 añadir IGV al crédito", "tipo_operacion": "COMPRA_ACTIVO_FIJO"},
+  {"texto": "Adquisición de computadoras y muebles de oficina por S/ 4,500 más IGV en efectivo", "tipo_operacion": "COMPRA_ACTIVO_FIJO"},
+  {"texto": "Compra de software contable intangible por S/ 3,000 más IGV", "tipo_operacion": "COMPRA_ACTIVO_FIJO"},
+
+  {"texto": "Se pagan arbitrios municipales por S/ 350 en efectivo", "tipo_operacion": "GASTO_TRIBUTOS"},
+  {"texto": "Pago de impuesto predial y licencia municipal por S/ 600", "tipo_operacion": "GASTO_TRIBUTOS"},
+  {"texto": "Cancelación de tasas municipales de funcionamiento por S/ 280", "tipo_operacion": "GASTO_TRIBUTOS"},
+
+  {"texto": "Se paga a la SUNAT el IGV por pagar pendiente por S/ 1,400 en efectivo", "tipo_operacion": "PAGO_IMPUESTO_IGV"},
+  {"texto": "Liquidación y pago del impuesto general a las ventas a SUNAT por S/ 2,100", "tipo_operacion": "PAGO_IMPUESTO_IGV"},
+  {"texto": "Se cancela tributo por pagar del periodo anterior por S/ 950", "tipo_operacion": "PAGO_IMPUESTO_IGV"},
+
+  {"texto": "Se paga póliza de seguro contra incendios por adelantado por S/ 1,800 más IGV", "tipo_operacion": "GASTO_ANTICIPADO"},
+  {"texto": "Contrato de alquiler pagado por anticipado para el siguiente año por S/ 3,600", "tipo_operacion": "GASTO_ANTICIPADO"},
+  {"texto": "Se adquiere suscripción anual anticipada por S/ 900 más IGV", "tipo_operacion": "GASTO_ANTICIPADO"},
+
+  {"texto": "Los socios realizan un nuevo aporte de capital en efectivo por S/ 25,000", "tipo_operacion": "APORTE_CAPITAL"},
+  {"texto": "Aumento de capital social aportado por los accionistas en caja por S/ 10,000", "tipo_operacion": "APORTE_CAPITAL"},
+  {"texto": "Aporte adicional en efectivo de socios a la empresa por S/ 8,000", "tipo_operacion": "APORTE_CAPITAL"},
+
+  {"texto": "Se perciben alquileres ganados por S/ 1,200 en efectivo", "tipo_operacion": "OTRO_INGRESO_A_70"},
+  {"texto": "Cobro de comisiones ganadas por intermediación por S/ 850 en efectivo", "tipo_operacion": "OTRO_INGRESO_A_70"},
+  {"texto": "Otros ingresos diversos cobrados al contado por S/ 650", "tipo_operacion": "OTRO_INGRESO_A_70"}
+]

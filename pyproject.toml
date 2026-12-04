@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contabilidad"
+version = "0.1.0"
+description = "Motor contable PCGE Peru con reglas universitarias y aprendizaje hibrido"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7,<3.0",
+    "streamlit>=1.38,<2.0",
+    "scikit-learn>=1.5,<2.0",
+    "joblib>=1.4,<2.0",
+    "openpyxl>=3.1,<4.0",
+    "reportlab>=4.0,<6.0",
+    "pywebview>=6.0,<7.0",
+]
+
+[project.scripts]
+contabilidad = "contabilidad.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "pyinstaller>=6.0,<7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"

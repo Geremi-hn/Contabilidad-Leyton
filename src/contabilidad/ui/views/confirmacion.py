@@ -8,6 +8,7 @@ import streamlit as st
 
 from contabilidad.domain.exceptions import ContabilidadError
 from contabilidad.ui.background import aprender_en_segundo_plano, obtener_motor_ml
+from contabilidad.ui.sesion_usuario import obtener_actor
 from contabilidad.ui.components.asiento_editor import render_asiento_editor
 from contabilidad.ui.components.cuentas_t_view import render_cuentas_t
 from contabilidad.ui.explicacion import (
@@ -400,6 +401,7 @@ def render_vista_confirmacion() -> None:
                         tipo_operacion=item.tipo_operacion,
                         asiento_confirmado=confirmado,
                         fue_editado=item.fue_editado,
+                        actor=obtener_actor(),
                         sesion=sesion,
                     )
                 st.rerun()

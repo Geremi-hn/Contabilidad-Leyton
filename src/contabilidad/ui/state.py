@@ -33,6 +33,7 @@ from contabilidad.nlp.rules import (
 )
 
 if TYPE_CHECKING:
+    from contabilidad.db.autorizacion import Actor
     from contabilidad.db.repositories import VersionModeloDB
     from contabilidad.ml.hybrid import MotorAprendizajeHibrido
 
@@ -301,6 +302,9 @@ class SesionCaso(BaseModel):
     balance_inicial_finalizado: bool = False
     estados_generados: bool = False
     historial_id: int | None = None
+    # Id del ejercicio del historial del que se cargó esta copia (el empleado no puede sobrescribirlo:
+    # su primer guardado crea una fila nueva "<título> (rev. de #N)").
+    historial_origen_id: int | None = None
 
     @classmethod
     def crear_vacia(
@@ -550,6 +554,7 @@ class SesionCaso(BaseModel):
         *,
         motor: MotorAprendizajeHibrido | None = None,
         aprender: bool = True,
+        actor: Actor | None = None,
     ) -> Asiento:
         """Valida la edición en vivo, confirma el asiento y retroalimenta al motor ML."""
         item = self.items[indice]
@@ -583,6 +588,7 @@ class SesionCaso(BaseModel):
                 tipo_operacion=item.tipo_operacion,
                 asiento_confirmado=confirmado,
                 fue_editado=item.fue_editado,
+                actor=actor,
             )
             self.ultima_version_ml = version.model_dump()
 
@@ -708,6 +714,7 @@ class SesionCaso(BaseModel):
         *,
         motor: MotorAprendizajeHibrido | None = None,
         aprender: bool = False,
+        actor: Actor | None = None,
     ) -> int:
         """Confirma automáticamente todas las operaciones pendientes cuyo asiento propuesto cuadra."""
         confirmadas = 0
@@ -726,6 +733,7 @@ class SesionCaso(BaseModel):
                     item.glosa_editable,
                     motor=motor,
                     aprender=aprender,
+                    actor=actor,
                 )
                 confirmadas += 1
         return confirmadas

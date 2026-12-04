@@ -63,3 +63,9 @@ CUENTAS_CORRECTORAS_BALANCE = frozenset({"19", "29", "36", "39"})
 
 # Cuentas excluidas estrictamente del cálculo de ratios financieros (regla 13)
 CUENTAS_EXCLUIDAS_RATIOS = frozenset({"19", "29", "39"})
+
+# Monedas: el motor contable trabaja siempre en la moneda base (soles). Las monedas extranjeras solo
+# sirven para mostrar equivalentes con el tipo de cambio registrado por el administrador.
+MONEDA_BASE = "PEN"
+MONEDAS_EXTRANJERAS: tuple[str, ...] = ("USD", "EUR", "GBP", "JPY", "CHF", "CNY")
+DECIMALES_TASA_MAX = 6

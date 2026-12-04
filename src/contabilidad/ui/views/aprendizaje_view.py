@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import streamlit as st
 
+from contabilidad.domain.exceptions import PermisoDenegado
+from contabilidad.domain.permisos import Permiso
 from contabilidad.ui.background import obtener_motor_ml
+from contabilidad.ui.sesion_usuario import obtener_actor, requiere_permiso
 
 
 def render_vista_aprendizaje() -> None:
@@ -22,22 +25,31 @@ def render_vista_aprendizaje() -> None:
     m3.metric("Precisión antes", f"{activa.accuracy_antes:.1%}")
     m4.metric("Precisión después", f"{activa.accuracy_despues:.1%}")
 
-    c_btn1, c_btn2 = st.columns(2)
-    if c_btn1.button("Restaurar versión anterior", key="btn_rollback_ml", width="stretch"):
-        try:
-            restaurada = motor.restaurar_version_anterior()
-            st.success(f"Se restauró la versión {restaurada.version_tag}.")
-            st.rerun()
-        except (ValueError, OSError) as err:
-            st.error(f"No se pudo restaurar la versión anterior: {err}")
+    actor = obtener_actor()
+    # Los botones restringidos NO se renderizan para el empleado (no hay widget que manipular).
+    if requiere_permiso(Permiso.ML_RESTAURAR_VERSION) and requiere_permiso(Permiso.ML_RESET):
+        c_btn1, c_btn2 = st.columns(2)
+        if c_btn1.button("Restaurar versión anterior", key="btn_rollback_ml", width="stretch"):
+            try:
+                restaurada = motor.restaurar_version_anterior(actor=actor)
+                st.success(f"Se restauró la versión {restaurada.version_tag}.")
+                st.rerun()
+            except PermisoDenegado as err:
+                st.error(str(err))
+            except (ValueError, OSError) as err:
+                st.error(f"No se pudo restaurar la versión anterior: {err}")
 
-    if c_btn2.button("Borrar aprendizaje (reset a v000)", key="btn_reset_ml", width="stretch"):
-        try:
-            base = motor.borrar_aprendizaje()
-            st.warning(f"Aprendizaje borrado. Modelo restaurado a {base.version_tag}.")
-            st.rerun()
-        except (ValueError, OSError) as err:
-            st.error(f"No se pudo borrar el aprendizaje: {err}")
+        if c_btn2.button("Borrar aprendizaje (reset a v000)", key="btn_reset_ml", width="stretch"):
+            try:
+                base = motor.borrar_aprendizaje(actor=actor)
+                st.warning(f"Aprendizaje borrado. Modelo restaurado a {base.version_tag}.")
+                st.rerun()
+            except PermisoDenegado as err:
+                st.error(str(err))
+            except (ValueError, OSError) as err:
+                st.error(f"No se pudo borrar el aprendizaje: {err}")
+    else:
+        st.caption("Restaurar versiones y borrar el aprendizaje: solo administrador.")
 
     st.subheader("Memoria prioritaria de correcciones del usuario")
     if ejemplos:

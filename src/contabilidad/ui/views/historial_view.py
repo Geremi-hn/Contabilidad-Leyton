@@ -8,9 +8,11 @@ import re
 
 import streamlit as st
 
+from contabilidad.db.autorizacion import Actor
 from contabilidad.db.database import DatabaseManager
 from contabilidad.db.repositories import HistorialRepository
-from contabilidad.domain.exceptions import ContabilidadError
+from contabilidad.domain.exceptions import ContabilidadError, PermisoDenegado
+from contabilidad.domain.permisos import Permiso, Rol
 from contabilidad.engine.ratios import calcular_ratios_financieros
 from contabilidad.ui.background import (
     calcular_huella_reportes,
@@ -19,7 +21,9 @@ from contabilidad.ui.background import (
     precargar_exportaciones,
 )
 from contabilidad.ui.components.cuentas_t_view import render_cuentas_t
+from contabilidad.ui.sesion_usuario import obtener_actor, requiere_permiso
 from contabilidad.ui.state import SesionCaso
+from contabilidad.ui.tipo_cambio_ui import render_aviso_equivalente, render_selector_equivalente
 from contabilidad.ui.theme import render_kpi_cards, render_tabla_balance_html
 from contabilidad.ui.views.estados_view import (
     _render_egp_html,
@@ -37,11 +41,23 @@ def guardar_sesion_en_historial(
     *,
     activo_final: Decimal,
     resultado_ejercicio: Decimal,
+    actor: Actor | None,
 ) -> int:
-    """Persiste o actualiza el ejercicio actual en SQLite y guarda su ID en la sesión."""
+    """Persiste o actualiza el ejercicio actual en SQLite y guarda su ID en la sesión.
+
+    Si la sesión es una copia revisada de otro ejercicio (``historial_origen_id``), el título queda como
+    '<título> (rev. de #N)'. El primer guardado inserta una fila nueva (historial_id es None) y las
+    siguientes actualizan esa fila, que el servicio reconoce como creada por esta sesión de login.
+    """
     repo = _obtener_repo_historial()
+    titulo = sesion.titulo
+    if sesion.historial_origen_id is not None:
+        sufijo = f" (rev. de #{sesion.historial_origen_id})"
+        if not titulo.endswith(sufijo):
+            titulo += sufijo
     nuevo_id = repo.guardar_ejercicio(
-        titulo=sesion.titulo,
+        actor=actor,
+        titulo=titulo,
         empresa=sesion.empresa,
         periodo=sesion.periodo,
         fecha_caso=sesion.fecha_caso,
@@ -73,6 +89,7 @@ def render_vista_historial() -> None:
     )
 
     repo = _obtener_repo_historial()
+    actor = obtener_actor()
     ejercicios = repo.listar_ejercicios()
 
     if not ejercicios:
@@ -123,8 +140,13 @@ def render_vista_historial() -> None:
         st.error(f"No se pudo leer el ejercicio guardado #{registro.id}: {err}")
         return
 
+    es_admin = actor is not None and actor.rol == Rol.ADMIN.value
     c_open.write("")
     if c_open.button("Cargar para editar", type="primary", key="btn_hist_cargar", width="stretch"):
+        if not es_admin:
+            # Política (a): el empleado nunca modifica un ejercicio previo; trabaja sobre una copia.
+            sesion_hist.historial_id = None
+            sesion_hist.historial_origen_id = registro.id
         st.session_state["sesion_caso"] = sesion_hist
         st.session_state["saldos_editor_data"] = [
             {
@@ -144,12 +166,29 @@ def render_vista_historial() -> None:
         st.rerun()
 
     c_del.write("")
-    if c_del.button("Eliminar", key="btn_hist_eliminar", width="stretch"):
-        repo.eliminar_ejercicio(registro.id)
-        st.session_state["_reset_hist_sel"] = True
-        st.rerun()
+    if requiere_permiso(Permiso.HISTORIAL_ELIMINAR):
+        if c_del.button("Eliminar", key="btn_hist_eliminar", width="stretch"):
+            try:
+                repo.eliminar_ejercicio(registro.id, actor=actor)
+            except PermisoDenegado as err:
+                st.error(str(err))
+            else:
+                st.session_state["_reset_hist_sel"] = True
+                st.rerun()
+    else:
+        c_del.caption("Eliminar: solo administrador")
+
+    if not es_admin:
+        st.caption(
+            f"Al cargar este ejercicio se guardará como un ejercicio nuevo; "
+            f"el original #{registro.id} no se modifica."
+        )
 
     st.divider()
+
+    c_eq, _c_eq_libre = st.columns([1.1, 2.8])
+    with c_eq:
+        tipo_cambio = render_selector_equivalente()
 
     try:
         cok_str = "" if sesion_hist.cok_porcentaje is None else str(sesion_hist.cok_porcentaje)
@@ -164,7 +203,7 @@ def render_vista_historial() -> None:
                 cok_porcentaje=cok_str or None,
             )
             st.session_state["_cache_historial_pcge"] = (huella, paquete, reporte_ratios)
-        precargar_exportaciones(huella, paquete, reporte_ratios)
+        precargar_exportaciones(huella, paquete, reporte_ratios, tipo_cambio)
     except ContabilidadError as err:
         st.error(f"Este ejercicio guardado no tiene los estados completos: {err}")
         return
@@ -173,7 +212,7 @@ def render_vista_historial() -> None:
     d1, d2, _ = st.columns([1.3, 1.5, 1.8])
     d1.download_button(
         label="Exportar Excel (.xlsx)",
-        data=lambda: obtener_excel_bytes(huella, paquete, reporte_ratios),
+        data=lambda: obtener_excel_bytes(huella, paquete, reporte_ratios, tipo_cambio),
         file_name=f"{base_nombre}.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         key=f"btn_hist_xlsx_{registro.id}",
@@ -182,7 +221,7 @@ def render_vista_historial() -> None:
     )
     d2.download_button(
         label="Descargar Informe PDF",
-        data=lambda: obtener_pdf_bytes(huella, paquete, reporte_ratios),
+        data=lambda: obtener_pdf_bytes(huella, paquete, reporte_ratios, tipo_cambio),
         file_name=f"{base_nombre}_solucion.pdf",
         mime="application/pdf",
         type="primary",
@@ -222,6 +261,16 @@ def render_vista_historial() -> None:
         ]
     )
 
+    if tipo_cambio is not None:
+        render_aviso_equivalente(
+            tipo_cambio,
+            [
+                ("Activo total final", paquete.balance_final.total_activo),
+                ("Resultado del ejercicio", res_egp),
+                ("Saldo final de caja", paquete.flujo_efectivo.saldo_final),
+            ],
+        )
+
     tabs = st.tabs(
         [
             "Balance Final",
@@ -236,7 +285,7 @@ def render_vista_historial() -> None:
 
     with tabs[0]:
         st.subheader(f"Balance Final{' al ' + sesion_hist.fecha_caso if sesion_hist.fecha_caso else ''}")
-        render_tabla_balance_html(paquete.balance_final)
+        render_tabla_balance_html(paquete.balance_final, tipo_cambio)
 
     with tabs[1]:
         st.subheader(f"Balance Inicial{' al ' + sesion_hist.fecha_inicial if sesion_hist.fecha_inicial else ''}")
@@ -264,11 +313,11 @@ def render_vista_historial() -> None:
 
     with tabs[3]:
         st.subheader("Estado de Ganancias y Pérdidas")
-        _render_egp_html(paquete.egp)
+        _render_egp_html(paquete.egp, tipo_cambio)
 
     with tabs[4]:
         st.subheader("Estado de Flujo de Efectivo")
-        _render_flujo_html(paquete.flujo_efectivo)
+        _render_flujo_html(paquete.flujo_efectivo, tipo_cambio)
 
     with tabs[5]:
         _render_ratios_html(reporte_ratios)

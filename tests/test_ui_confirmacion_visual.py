@@ -5,6 +5,8 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from conftest import crear_usuarios_y_actor, login_apptest
+
 from contabilidad.ml.hybrid import MotorAprendizajeHibrido
 from contabilidad.nlp.rules import procesar_enunciado
 from contabilidad.ui.explicacion import (
@@ -92,7 +94,8 @@ def test_sesion_vacia_agregar_y_confirmar_con_o_sin_aprendizaje(tmp_path: Path):
     )
     assert idx2 == 1
     item2 = sesion.items[1]
-    sesion.confirmar_operacion(1, item2.filas_editables, item2.glosa_editable, motor=motor, aprender=True)
+    sesion.confirmar_operacion(1, item2.filas_editables, item2.glosa_editable, motor=motor, aprender=True,
+                            actor=crear_usuarios_y_actor(motor.db, "empleado"))
     assert len(motor.listar_ejemplos()) == 1
 
 
@@ -101,6 +104,7 @@ def test_apptest_clasificacion_directa_y_confirmacion(tmp_path: Path, monkeypatc
     monkeypatch.setenv("CONTABILIDAD_MODELS_DIR", str(tmp_path / "models_directa"))
     ruta_app = Path(__file__).resolve().parents[1] / "app.py"
     at = AppTest.from_file(ruta_app, default_timeout=15)
+    login_apptest(at, tmp_path, "admin")
     at.run()
     assert not at.exception
 
@@ -135,6 +139,7 @@ def test_apptest_flujo_paso_a_paso_balance_inicial_1_por_1_y_generacion_manual(
     monkeypatch.setenv("CONTABILIDAD_MODELS_DIR", str(tmp_path / "models_3pasos"))
     ruta_app = Path(__file__).resolve().parents[1] / "app.py"
     at = AppTest.from_file(ruta_app, default_timeout=15)
+    login_apptest(at, tmp_path, "admin")
     at.run()
     assert not at.exception
 
@@ -218,6 +223,7 @@ def test_apptest_quitar_fila_sin_excepcion_y_eliminar_operacion(
     monkeypatch.setenv("CONTABILIDAD_MODELS_DIR", str(tmp_path / "models_edit_del"))
     ruta_app = Path(__file__).resolve().parents[1] / "app.py"
     at = AppTest.from_file(ruta_app, default_timeout=15)
+    login_apptest(at, tmp_path, "admin")
     at.run()
     assert not at.exception
 
@@ -252,6 +258,7 @@ def test_apptest_historial_guarda_consulta_y_elimina_ejercicio(
     monkeypatch.setenv("CONTABILIDAD_MODELS_DIR", str(tmp_path / "models_hist"))
     ruta_app = Path(__file__).resolve().parents[1] / "app.py"
     at = AppTest.from_file(ruta_app, default_timeout=15)
+    login_apptest(at, tmp_path, "admin")
     at.run()
     assert not at.exception
 

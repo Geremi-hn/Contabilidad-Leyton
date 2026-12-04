@@ -5,6 +5,8 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from conftest import login_apptest
+
 from contabilidad.domain import (
     PartidaDobleError,
     ReglaContableError,
@@ -198,6 +200,7 @@ def test_streamlit_apptest_flujo_ingreso_y_confirmacion(tmp_path: Path, monkeypa
     monkeypatch.setenv("CONTABILIDAD_MODELS_DIR", str(tmp_path / "models"))
     ruta_app = Path(__file__).resolve().parents[1] / "app.py"
     at = AppTest.from_file(ruta_app, default_timeout=15)
+    login_apptest(at, tmp_path, "admin")
     at.run()
     assert not at.exception
 

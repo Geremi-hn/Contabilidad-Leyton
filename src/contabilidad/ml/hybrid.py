@@ -11,6 +11,7 @@ from contabilidad.config import (
     UMBRAL_CONFIANZA_ML,
     UMBRAL_SIMILITUD_MEMORIA,
 )
+from contabilidad.db.autorizacion import Actor, exigir_permiso
 from contabilidad.db.database import DatabaseManager
 from contabilidad.db.repositories import (
     AprendizajeRepository,
@@ -18,6 +19,7 @@ from contabilidad.db.repositories import (
     VersionModeloDB,
 )
 from contabilidad.domain.exceptions import ContabilidadError
+from contabilidad.domain.permisos import Permiso
 from contabilidad.domain.models import (
     Asiento,
     CategoriaSupuesto,
@@ -235,8 +237,10 @@ class MotorAprendizajeHibrido:
         asiento_confirmado: Asiento,
         *,
         fue_editado: bool,
+        actor: Actor | None,
     ) -> VersionModeloDB:
-        """Registra la confirmación/corrección en memoria y reentrena el modelo ML."""
+        """Registra la confirmación/corrección en memoria y reentrena el modelo ML (requiere ml.aprender)."""
+        actor = exigir_permiso(self.db, actor, Permiso.ML_APRENDER, "ml:aprender")
         self.memoria.registrar_ejemplo(
             texto_original=texto_original,
             tipo_operacion=tipo_operacion,
@@ -244,7 +248,7 @@ class MotorAprendizajeHibrido:
             fue_corregido=fue_editado,
         )
         nota = "Corrección editada por usuario" if fue_editado else "Confirmación validada"
-        return self.gestor.reentrenar_incremental(notas=nota)
+        return self.gestor.reentrenar_incremental(notas=nota, actor=actor)
 
     def listar_ejemplos(self) -> list[EjemploAprendizajeDB]:
         return self.repo.listar_ejemplos_activos()
@@ -255,11 +259,11 @@ class MotorAprendizajeHibrido:
     def obtener_version_activa(self) -> VersionModeloDB:
         return self.gestor.asegurar_modelo_inicial()
 
-    def restaurar_version(self, version_tag: str) -> VersionModeloDB:
-        return self.gestor.restaurar_version(version_tag)
+    def restaurar_version(self, version_tag: str, *, actor: Actor) -> VersionModeloDB:
+        return self.gestor.restaurar_version(version_tag, actor=actor)
 
-    def restaurar_version_anterior(self) -> VersionModeloDB:
-        return self.gestor.restaurar_version_anterior()
+    def restaurar_version_anterior(self, *, actor: Actor) -> VersionModeloDB:
+        return self.gestor.restaurar_version_anterior(actor=actor)
 
-    def borrar_aprendizaje(self) -> VersionModeloDB:
-        return self.gestor.borrar_aprendizaje()
+    def borrar_aprendizaje(self, *, actor: Actor) -> VersionModeloDB:
+        return self.gestor.borrar_aprendizaje(actor=actor)

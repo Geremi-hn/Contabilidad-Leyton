@@ -25,12 +25,14 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from contabilidad.domain.moneda import TipoCambio
 from contabilidad.domain.referencias import circulo_a_numero
 from contabilidad.engine.assumptions import PaqueteEstadosFinancieros
 from contabilidad.engine.cashflow import SeccionFlujo
 from contabilidad.engine.ratios import ReporteRatios
 from contabilidad.engine.statements import BalanceGeneral
 from contabilidad.engine.t_accounts import CuentaT
+from contabilidad.export.equivalentes import nota_tipo_cambio, secciones_equivalentes
 
 _PATRON_CIRCULOS = re.compile(r"([\u2460-\u2473\u3251-\u325f\u32b1-\u32bf])")
 
@@ -407,11 +409,48 @@ def _construir_numerador_pagina(canvas, doc) -> None:
     canvas.restoreState()
 
 
+def _agregar_seccion_equivalente(
+    story: list,
+    paquete: PaqueteEstadosFinancieros,
+    tc: TipoCambio,
+    styles: dict[str, ParagraphStyle],
+) -> None:
+    """Sección 12 (solo con tipo de cambio): importes en S/ y su equivalente, con la tasa y su fecha."""
+    story.append(Paragraph(f"12. Equivalente en {_xml(tc.moneda)}", styles["h1"]))
+    story.append(Paragraph(f"<i>{_xml(nota_tipo_cambio(tc))}</i>", styles["body"]))
+    for seccion in secciones_equivalentes(paquete, tc):
+        story.append(Paragraph(_xml(seccion.titulo), styles["h2"]))
+        filas = [
+            [
+                Paragraph("<b>Concepto</b>", styles["cell_b"]),
+                Paragraph("<b>Importe (S/)</b>", styles["cell_rb"]),
+                Paragraph(f"<b>Equivalente {_xml(tc.moneda)}</b>", styles["cell_rb"]),
+            ]
+        ]
+        for f in seccion.filas:
+            est_t, est_n = ("cell_b", "cell_rb") if f.es_total else ("cell", "cell_r")
+            etiq = f"<b>{_xml(f.etiqueta)}</b>" if f.es_total else _xml(f.etiqueta)
+            filas.append(
+                [
+                    Paragraph(etiq, styles[est_t]),
+                    Paragraph(_fmt_num(f.monto_pen), styles[est_n]),
+                    Paragraph(_fmt_num(f.equivalente), styles[est_n]),
+                ]
+            )
+        tabla = Table(filas, colWidths=[94 * mm, 40 * mm, 40 * mm], hAlign="LEFT")
+        tabla.setStyle(_estilo_booktabs())
+        story.append(tabla)
+
+
 def exportar_pdf_bytes(
     paquete: PaqueteEstadosFinancieros,
     reporte_ratios: ReporteRatios,
+    tipo_cambio: TipoCambio | None = None,
 ) -> bytes:
-    """Genera el informe PDF completo de 11 secciones al estilo del solucionario UNI."""
+    """Genera el informe PDF completo de 11 secciones al estilo del solucionario UNI.
+
+    Con ``tipo_cambio`` se añade al final una sección 12 con el equivalente en esa moneda.
+    """
     styles = _construir_estilos()
     buffer = BytesIO()
     doc = SimpleDocTemplate(
@@ -812,6 +851,9 @@ def exportar_pdf_bytes(
     )
     story.append(Spacer(1, 3))
     story.append(Paragraph(f"<b>{_xml(paquete.linea_verificacion)}</b>", styles["body"]))
+
+    if tipo_cambio is not None:
+        _agregar_seccion_equivalente(story, paquete, tipo_cambio, styles)
 
     doc.build(
         story,

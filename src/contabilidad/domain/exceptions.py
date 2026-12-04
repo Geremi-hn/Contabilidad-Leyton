@@ -23,3 +23,15 @@ class OperacionExcluidaError(ReglaContableError):
 
 class ConteoOperacionesError(ReglaContableError):
     """El número de asientos o referencias del caso no coincide con M = N - E."""
+
+
+class AutenticacionError(ContabilidadError):
+    """Credenciales inválidas, política de contraseña incumplida o sesión no válida."""
+
+
+class PermisoDenegado(ContabilidadError):
+    """El usuario no tiene permiso para ejecutar la acción solicitada."""
+
+
+class CuentaBloqueada(AutenticacionError):
+    """La cuenta está bloqueada temporalmente por demasiados intentos fallidos."""

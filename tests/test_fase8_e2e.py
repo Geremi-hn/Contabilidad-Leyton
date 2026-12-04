@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from openpyxl import load_workbook
 
+from conftest import crear_usuarios_y_actor
 from contabilidad.cli import main as cli_main
 from contabilidad.domain import CategoriaSupuesto, ReglaContableError
 from contabilidad.engine import (
@@ -23,7 +24,8 @@ def _confirmar_todo_sin_edicion(sesion: SesionCaso, motor: MotorAprendizajeHibri
         assert item.asiento_sugerido is not None, (
             f"Se esperaba asiento sugerido para {item.operacion.simbolo_ref}: {item.operacion.texto}"
         )
-        sesion.confirmar_operacion(idx, item.filas_editables, item.glosa_editable, motor=motor)
+        sesion.confirmar_operacion(idx, item.filas_editables, item.glosa_editable, motor=motor,
+                              actor=crear_usuarios_y_actor(motor.db, "empleado"))
 
 
 # ---------------------------------------------------------------------------
@@ -128,7 +130,8 @@ def test_e2e_caso_2_perdida_igv_favor_y_aprendizaje_ml(tmp_path: Path):
     # Confirmar ①, ②, ③
     for idx in (0, 1, 2):
         it = sesion.items[idx]
-        sesion.confirmar_operacion(idx, it.filas_editables, it.glosa_editable, motor=motor)
+        sesion.confirmar_operacion(idx, it.filas_editables, it.glosa_editable, motor=motor,
+                              actor=crear_usuarios_y_actor(motor.db, "empleado"))
 
     # ④ Se edita manualmente a cuenta 65 (Otros gastos de gestión) / 10 y se confirma
     sesion.confirmar_operacion(
@@ -139,6 +142,7 @@ def test_e2e_caso_2_perdida_igv_favor_y_aprendizaje_ml(tmp_path: Path):
         ],
         "Pago membresía gremial",
         motor=motor,
+        actor=crear_usuarios_y_actor(motor.db, "empleado"),
     )
 
     caso, _ = sesion.construir_caso_contable()

@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
 import html
+import logging
 import re
 import streamlit as st
 
-from contabilidad.domain.exceptions import ContabilidadError
+from contabilidad.domain.exceptions import ContabilidadError, PermisoDenegado
+from contabilidad.domain.moneda import TipoCambio, convertir_desde_pen
 from contabilidad.engine.cashflow import EstadoFlujoEfectivo, SeccionFlujo
 from contabilidad.engine.ratios import ReporteRatios, calcular_ratios_financieros
 from contabilidad.engine.statements import EstadoGananciasPerdidas
@@ -18,7 +20,9 @@ from contabilidad.ui.background import (
     precargar_exportaciones,
 )
 from contabilidad.ui.components.cuentas_t_view import render_cuentas_t
+from contabilidad.ui.sesion_usuario import obtener_actor
 from contabilidad.ui.state import SesionCaso
+from contabilidad.ui.tipo_cambio_ui import render_aviso_equivalente, render_selector_equivalente
 from contabilidad.ui.theme import (
     render_kpi_cards,
     render_stepper,
@@ -32,19 +36,34 @@ def _fmt_fin(monto: Decimal) -> str:
     return f"{monto:,.2f}" if monto >= Decimal("0.00") else f"({abs(monto):,.2f})"
 
 
-def _render_egp_html(egp: EstadoGananciasPerdidas) -> None:
+def _eq(monto: Decimal, tc: TipoCambio | None, parentesis: bool = False) -> str:
+    """Celda de equivalente; cadena vacía sin tipo de cambio (el HTML de 'Solo PEN' no cambia)."""
+    if tc is None:
+        return ""
+    valor = convertir_desde_pen(monto, tc.tasa)
+    return f'<td class="num">{f"({valor:,.2f})" if parentesis else _fmt_fin(valor)}</td>'
+
+
+def _th_eq(tc: TipoCambio | None) -> str:
+    return "" if tc is None else f"<th class='num'>Equivalente {html.escape(tc.moneda)}</th>"
+
+
+def _render_egp_html(egp: EstadoGananciasPerdidas, tipo_cambio: TipoCambio | None = None) -> None:
+    tc = tipo_cambio
     filas: list[str] = []
     for l in egp.ingresos:
         filas.append(
             f'<tr><td>{html.escape(f"{l.cuenta_codigo} {l.cuenta_nombre}")}</td>'
-            f'<td class="num">{_fmt_fin(l.monto)}</td></tr>'
+            f'<td class="num">{_fmt_fin(l.monto)}</td>{_eq(l.monto, tc)}</tr>'
         )
     if egp.costo_ventas > Decimal("0.00"):
         filas.append(
-            f'<tr><td>69 Costo de ventas</td><td class="num">({egp.costo_ventas:,.2f})</td></tr>'
+            f'<tr><td>69 Costo de ventas</td><td class="num">({egp.costo_ventas:,.2f})</td>'
+            f'{_eq(egp.costo_ventas, tc, True)}</tr>'
         )
     filas.append(
-        f'<tr class="sub-row"><td>Utilidad bruta</td><td class="num">{_fmt_fin(egp.utilidad_bruta)}</td></tr>'
+        f'<tr class="sub-row"><td>Utilidad bruta</td><td class="num">{_fmt_fin(egp.utilidad_bruta)}</td>'
+        f'{_eq(egp.utilidad_bruta, tc)}</tr>'
     )
 
     gastos_sin_69 = [g for g in egp.gastos if g.cuenta_codigo != "69"]
@@ -52,54 +71,60 @@ def _render_egp_html(egp: EstadoGananciasPerdidas) -> None:
     for g in gastos_sin_69:
         filas.append(
             f'<tr><td>{html.escape(f"{g.cuenta_codigo} {g.cuenta_nombre}")}</td>'
-            f'<td class="num">({g.monto:,.2f})</td></tr>'
+            f'<td class="num">({g.monto:,.2f})</td>{_eq(g.monto, tc, True)}</tr>'
         )
     filas.append(
-        f'<tr class="sub-row"><td>Total gastos (sin 69)</td><td class="num">({total_sin_69:,.2f})</td></tr>'
+        f'<tr class="sub-row"><td>Total gastos (sin 69)</td><td class="num">({total_sin_69:,.2f})</td>'
+        f'{_eq(total_sin_69, tc, True)}</tr>'
     )
     etiq = "UTILIDAD" if egp.utilidad_del_ejercicio >= Decimal("0.00") else "PÉRDIDA"
     filas.append(
         f'<tr class="grand-row"><td>Resultado del ejercicio: {etiq}</td>'
-        f'<td class="num">{_fmt_fin(egp.utilidad_del_ejercicio)}</td></tr>'
+        f'<td class="num">{_fmt_fin(egp.utilidad_del_ejercicio)}</td>{_eq(egp.utilidad_del_ejercicio, tc)}</tr>'
     )
 
     st.markdown(
         '<div class="pcge-fin-wrap"><table class="pcge-fin-table">'
-        "<thead><tr><th>Concepto</th><th class='num'>Importe (S/)</th></tr></thead>"
+        f"<thead><tr><th>Concepto</th><th class='num'>Importe (S/)</th>{_th_eq(tc)}</tr></thead>"
         f"<tbody>{''.join(filas)}</tbody>"
         "</table></div>",
         unsafe_allow_html=True,
     )
 
 
-def _render_flujo_html(flujo: EstadoFlujoEfectivo) -> None:
+def _render_flujo_html(flujo: EstadoFlujoEfectivo, tipo_cambio: TipoCambio | None = None) -> None:
+    tc = tipo_cambio
+    span = 3 if tc is None else 4
     filas: list[str] = [
         f'<tr class="sub-row"><td>SALDO INICIAL DE CAJA</td><td class="cen">SI</td>'
-        f'<td class="num">{flujo.saldo_inicial:,.2f}</td></tr>'
+        f'<td class="num">{flujo.saldo_inicial:,.2f}</td>{_eq(flujo.saldo_inicial, tc)}</tr>'
     ]
 
     def _bloque(sec: SeccionFlujo, label_saldo: str) -> None:
         filas.append(
-            f'<tr class="sec-head"><td colspan="3">{html.escape(sec.nombre)}</td></tr>'
+            f'<tr class="sec-head"><td colspan="{span}">{html.escape(sec.nombre)}</td></tr>'
         )
         if sec.sin_movimiento:
-            filas.append('<tr><td colspan="2"><i>Sin movimiento</i></td><td class="num">0.00</td></tr>')
+            filas.append(
+                '<tr><td colspan="2"><i>Sin movimiento</i></td><td class="num">0.00</td>'
+                f'{_eq(Decimal("0.00"), tc)}</tr>'
+            )
         else:
             for e in sec.entradas:
                 filas.append(
                     f'<tr><td>{html.escape(e.descripcion)}</td>'
                     f'<td class="cen">{html.escape(e.referencia)}</td>'
-                    f'<td class="num">{_fmt_fin(e.monto)}</td></tr>'
+                    f'<td class="num">{_fmt_fin(e.monto)}</td>{_eq(e.monto, tc)}</tr>'
                 )
             for s in sec.salidas:
                 filas.append(
                     f'<tr><td>{html.escape(s.descripcion)}</td>'
                     f'<td class="cen">{html.escape(s.referencia)}</td>'
-                    f'<td class="num">{_fmt_fin(s.monto)}</td></tr>'
+                    f'<td class="num">{_fmt_fin(s.monto)}</td>{_eq(s.monto, tc)}</tr>'
                 )
         filas.append(
             f'<tr class="sub-row"><td colspan="2">{html.escape(label_saldo)}</td>'
-            f'<td class="num">{_fmt_fin(sec.saldo)}</td></tr>'
+            f'<td class="num">{_fmt_fin(sec.saldo)}</td>{_eq(sec.saldo, tc)}</tr>'
         )
 
     _bloque(flujo.operacion, "Saldo de Caja de Operación")
@@ -107,12 +132,12 @@ def _render_flujo_html(flujo: EstadoFlujoEfectivo) -> None:
     _bloque(flujo.financiamiento, "Saldo de Caja de Financiamiento")
     filas.append(
         f'<tr class="grand-row"><td colspan="2">SALDO FINAL DE CAJA</td>'
-        f'<td class="num">{flujo.saldo_final:,.2f}</td></tr>'
+        f'<td class="num">{flujo.saldo_final:,.2f}</td>{_eq(flujo.saldo_final, tc)}</tr>'
     )
 
     st.markdown(
         '<div class="pcge-fin-wrap"><table class="pcge-fin-table">'
-        "<thead><tr><th>Concepto</th><th class='cen'>Ref.</th><th class='num'>Importe (S/)</th></tr></thead>"
+        f"<thead><tr><th>Concepto</th><th class='cen'>Ref.</th><th class='num'>Importe (S/)</th>{_th_eq(tc)}</tr></thead>"
         f"<tbody>{''.join(filas)}</tbody>"
         "</table></div>",
         unsafe_allow_html=True,
@@ -230,6 +255,10 @@ def render_vista_estados() -> None:
         placeholder="Ej.: 15",
     )
 
+    col_eq, _col_eq_libre = st.columns([1.1, 2.8])
+    with col_eq:
+        tipo_cambio = render_selector_equivalente()
+
     huella = calcular_huella_reportes(sesion, cok_input)
     cache_rep = st.session_state.get("_cache_reportes_pcge")
     try:
@@ -242,6 +271,7 @@ def render_vista_estados() -> None:
                 cok_porcentaje=cok_input.strip() or None,
             )
             st.session_state["_cache_reportes_pcge"] = (huella, paquete, reporte_ratios)
+            st.session_state.pop("_aviso_historial", None)
             from contabilidad.ui.views.historial_view import guardar_sesion_en_historial
 
             try:
@@ -249,10 +279,20 @@ def render_vista_estados() -> None:
                     sesion,
                     activo_final=paquete.balance_final.total_activo,
                     resultado_ejercicio=paquete.egp.utilidad_del_ejercicio,
+                    actor=obtener_actor(),
                 )
-            except Exception:
-                pass
-        precargar_exportaciones(huella, paquete, reporte_ratios)
+            except PermisoDenegado as err:
+                st.session_state["_aviso_historial"] = (huella, f"No se guardó en el historial: {err}")
+            except Exception as err:  # no se silencia: se registra y se avisa al usuario
+                logging.getLogger(__name__).exception("Error al guardar el ejercicio en el historial")
+                st.session_state["_aviso_historial"] = (
+                    huella,
+                    f"No se pudo guardar el ejercicio en el historial: {err}",
+                )
+        aviso = st.session_state.get("_aviso_historial")
+        if aviso and aviso[0] == huella:
+            st.warning(aviso[1])
+        precargar_exportaciones(huella, paquete, reporte_ratios, tipo_cambio)
     except (ContabilidadError, ValueError, InvalidOperation) as err:
         st.error(f"Error al generar los estados financieros: {err}")
         return
@@ -261,7 +301,7 @@ def render_vista_estados() -> None:
     col_dl1.write("")
     col_dl1.download_button(
         label="Exportar a Excel (.xlsx)",
-        data=lambda: obtener_excel_bytes(huella, paquete, reporte_ratios),
+        data=lambda: obtener_excel_bytes(huella, paquete, reporte_ratios, tipo_cambio),
         file_name=base_nombre + ".xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         key="btn_exportar_excel_estados",
@@ -271,7 +311,7 @@ def render_vista_estados() -> None:
     col_dl2.write("")
     col_dl2.download_button(
         label="Descargar Informe PDF (solución completa)",
-        data=lambda: obtener_pdf_bytes(huella, paquete, reporte_ratios),
+        data=lambda: obtener_pdf_bytes(huella, paquete, reporte_ratios, tipo_cambio),
         file_name=base_nombre + "_solucion.pdf",
         mime="application/pdf",
         type="primary",
@@ -312,6 +352,16 @@ def render_vista_estados() -> None:
         ]
     )
 
+    if tipo_cambio is not None:
+        render_aviso_equivalente(
+            tipo_cambio,
+            [
+                ("Activo total final", paquete.balance_final.total_activo),
+                ("Resultado del ejercicio", res_egp),
+                ("Saldo final de caja", paquete.flujo_efectivo.saldo_final),
+            ],
+        )
+
     tabs = st.tabs(
         [
             "Balance Final",
@@ -326,15 +376,15 @@ def render_vista_estados() -> None:
 
     with tabs[0]:
         st.subheader(f"Balance Final{' al ' + sesion.fecha_caso if sesion.fecha_caso else ''}")
-        render_tabla_balance_html(paquete.balance_final)
+        render_tabla_balance_html(paquete.balance_final, tipo_cambio)
 
     with tabs[1]:
         st.subheader(f"Estado de Ganancias y Pérdidas{' (' + sesion.periodo + ')' if sesion.periodo else ''}")
-        _render_egp_html(paquete.egp)
+        _render_egp_html(paquete.egp, tipo_cambio)
 
     with tabs[2]:
         st.subheader(f"Estado de Flujo de Efectivo{' (' + sesion.periodo + ')' if sesion.periodo else ''}")
-        _render_flujo_html(paquete.flujo_efectivo)
+        _render_flujo_html(paquete.flujo_efectivo, tipo_cambio)
 
     with tabs[3]:
         _render_ratios_html(reporte_ratios)

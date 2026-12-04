@@ -197,6 +197,82 @@ def ejecutar_autoverificacion() -> int:
     return 0
 
 
+def _avisar(mensaje: str) -> None:
+    """Deja el mensaje en el log (stderr) y, en Windows, lo muestra en un MessageBox."""
+    print(mensaje, file=sys.stderr)  # va al log si no hay consola (ver _asegurar_stdio)
+    if sys.platform == "win32":
+        try:
+            import ctypes
+
+            ctypes.windll.user32.MessageBoxW(0, mensaje, "Contabilidad Financiera PCGE", 0x30)
+        except Exception:
+            pass
+
+
+def _abrir_consola_propia() -> bool:
+    """En el .exe sin consola (windowed) abre una consola PROPIA con AllocConsole().
+
+    No se usa AttachConsole(-1): el cmd/PowerShell padre no espera a un exe GUI y seguiría leyendo el
+    teclado, de modo que la contraseña se repartiría con el shell (podría ejecutarse como comando o quedar
+    en el historial). La consola nueva no la lee ningún shell. Fuera del .exe congelado no hace nada.
+    Devuelve True si se abrió la consola propia; lanza OSError si no se pudo.
+    """
+    if not (sys.platform == "win32" and getattr(sys, "frozen", False)):
+        return False
+    import ctypes
+
+    kernel32 = ctypes.windll.kernel32
+    if not kernel32.GetConsoleWindow() and not kernel32.AllocConsole():
+        raise OSError("AllocConsole devolvió 0")
+    try:
+        kernel32.SetConsoleOutputCP(65001)
+        kernel32.SetConsoleCP(65001)
+    except Exception:
+        pass
+    sys.stdin = open("CONIN$", "r", encoding="utf-8", errors="replace")
+    sys.stdout = open("CONOUT$", "w", encoding="utf-8", errors="replace", buffering=1)
+    sys.stderr = sys.stdout
+    return True
+
+
+def ejecutar_reset_password(usuario: str) -> int:
+    """Restablece la contraseña de ``usuario`` (misma función que ``python -m contabilidad.cli reset-password``).
+
+    En el .exe abre su propia ventana de consola (ver ``_abrir_consola_propia``), pide la contraseña allí y
+    espera a que se pulse Enter antes de cerrarla. Si no se puede abrir la consola (o no hay terminal
+    interactiva) escribe un mensaje en el log y muestra un aviso, sin tocar la base de datos (código 2).
+    """
+    propia = False
+    try:
+        propia = _abrir_consola_propia()
+    except Exception as err:
+        _avisar(
+            "No se pudo abrir la ventana de consola para restablecer la contraseña "
+            f"({type(err).__name__}: {err}). Use en su lugar: python -m contabilidad.cli reset-password "
+            f'--usuario "{usuario}"'
+        )
+        return 2
+    if not (sys.stdin is not None and sys.stdout is not None and sys.stdin.isatty()):
+        _avisar(
+            "Para restablecer una contraseña se necesita una consola interactiva. Ejecute: "
+            f'ContabilidadPCGE.exe --reset-password "{usuario}" (se abrirá su propia ventana).'
+        )
+        return 2
+    from contabilidad.cli import restablecer_password_consola
+
+    try:
+        codigo = restablecer_password_consola(usuario)
+    except Exception as err:  # la ventana propia se cierra al terminar: no perder el error
+        print(f"ERROR inesperado: {type(err).__name__}: {err}", file=sys.stderr)
+        codigo = 1
+    if propia:
+        try:
+            input("\nPresione Enter para cerrar esta ventana...")
+        except (EOFError, OSError):
+            pass
+    return codigo
+
+
 def _elegir_puerto_disponible(puerto_inicial: int, intentos: int = 30) -> int:
     """Devuelve el primer puerto TCP libre en 127.0.0.1 a partir de puerto_inicial."""
     # Sin SO_REUSEADDR: en Windows permitiría "enlazar" un puerto ya ocupado por otra instancia.
@@ -466,6 +542,7 @@ def _ejecutar_modo_escritorio(puerto_inicial: int) -> int:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Punto de entrada: ventana de escritorio por defecto, o --check / --port / --_internal-server."""
+    raw_argv = list(argv) if argv is not None else sys.argv[1:]
     log_inicial: Path | None = None
     try:
         from contabilidad.config import obtener_ruta_db
@@ -496,8 +573,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help=argparse.SUPPRESS,
     )
-    raw_argv = list(argv) if argv is not None else sys.argv[1:]
+    parser.add_argument(
+        "--reset-password",
+        dest="reset_password",
+        metavar="USUARIO",
+        help="Restablece la contraseña de USUARIO (o crea un administrador si no existe). El .exe abre su propia ventana de consola.",
+    )
     args = parser.parse_args(raw_argv)
+
+    if args.reset_password:
+        return ejecutar_reset_password(args.reset_password)
 
     if args.check:
         return ejecutar_autoverificacion()

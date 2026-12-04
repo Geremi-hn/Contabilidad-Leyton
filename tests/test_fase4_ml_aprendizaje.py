@@ -4,6 +4,7 @@ from decimal import Decimal
 from pathlib import Path
 import pytest
 
+from conftest import crear_usuarios_y_actor
 from contabilidad.domain import (
     Asiento,
     CuentaInvalidaError,
@@ -22,6 +23,11 @@ from contabilidad.ml import (
 )
 from contabilidad.nlp import TipoOperacion, extraer_datos
 from contabilidad.ui import SesionCaso
+
+
+def _admin(motor: MotorAprendizajeHibrido):
+    """Actor administrador real (login contra la BD temporal del motor)."""
+    return crear_usuarios_y_actor(motor.db, "admin")
 
 
 def _motor_aislado(tmp_path: Path) -> MotorAprendizajeHibrido:
@@ -80,6 +86,7 @@ def test_correccion_aprendida_prioriza_memoria_en_frase_parecida(tmp_path: Path)
         TipoOperacion.PLANILLA_REMUNERACIONES,
         asiento_corregido,
         fue_editado=True,
+        actor=_admin(motor),
     )
     assert v1.version_tag == "v001"
     assert v1.num_correcciones == 1
@@ -115,6 +122,7 @@ def test_correccion_con_igv_recalcula_base_igv_y_total_en_frase_nueva(tmp_path: 
         TipoOperacion.GASTO_SERVICIOS,
         asiento_corr,
         fue_editado=True,
+        actor=_admin(motor),
     )
 
     texto_2 = "Se paga membresía gremial empresarial por S/ 2,500 añadir IGV en efectivo"
@@ -174,21 +182,22 @@ def test_versionado_restaurar_anterior_y_borrar_aprendizaje(tmp_path: Path):
         TipoOperacion.GASTO_SERVICIOS,
         asiento,
         fue_editado=True,
+        actor=_admin(motor),
     )
     assert v1.version_tag == "v001"
     assert len(motor.listar_ejemplos()) == 1
     assert len(motor.listar_versiones()) == 2
 
     # Rollback a versión anterior (v000)
-    restaurada = motor.restaurar_version_anterior()
+    restaurada = motor.restaurar_version_anterior(actor=_admin(motor))
     assert restaurada.version_tag == "v000"
     assert motor.obtener_version_activa().version_tag == "v000"
 
     # Volver a v001 y luego borrar aprendizaje completo
-    motor.restaurar_version("v001")
+    motor.restaurar_version("v001", actor=_admin(motor))
     assert motor.obtener_version_activa().version_tag == "v001"
 
-    base = motor.borrar_aprendizaje()
+    base = motor.borrar_aprendizaje(actor=_admin(motor))
     assert base.version_tag == "v000"
     assert motor.listar_ejemplos() == []
 
@@ -209,7 +218,9 @@ def test_sesion_caso_aprende_al_confirmar_edicion_y_mejora_siguiente_caso(tmp_pa
         {"codigo": "65", "debe": 300.0, "haber": 0.0, "explicacion": "Suscripción contable"},
         {"codigo": "10", "debe": 0.0, "haber": 300.0, "explicacion": "Pago en efectivo"},
     ]
-    sesion1.confirmar_operacion(0, filas_editadas, "Suscripción contable", motor=motor)
+    sesion1.confirmar_operacion(
+        0, filas_editadas, "Suscripción contable", motor=motor, actor=_admin(motor)
+    )
     assert sesion1.ultima_version_ml is not None
     assert sesion1.ultima_version_ml["version_tag"] == "v001"
 

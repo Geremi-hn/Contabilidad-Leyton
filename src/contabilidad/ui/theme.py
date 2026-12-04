@@ -8,6 +8,8 @@ from typing import TYPE_CHECKING
 
 import streamlit as st
 
+from contabilidad.domain.moneda import TipoCambio, convertir_desde_pen
+
 if TYPE_CHECKING:
     from contabilidad.engine.statements import BalanceGeneral
 
@@ -82,49 +84,184 @@ section[data-testid="stSidebar"] hr {
     border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
-section[data-testid="stSidebar"] div[role="radiogroup"] > label {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+/* Navegación vertical: lista de ítems a ancho completo */
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 0.2rem !important;
+    width: 100%;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"] {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
     border-radius: 10px;
-    padding: 0.45rem 0.7rem !important;
-    margin-bottom: 0.35rem;
+    padding: 0.6rem 0.75rem !important;
+    margin: 0;
+    cursor: pointer;
     transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.22);
+/* Ocultar el círculo del radio (el input sigue accesible para teclado/lectores) */
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"] > div > div:first-child {
+    display: none !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"] p {
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0;
+    color: #d5e3f3 !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"]:hover {
+    background: rgba(255, 255, 255, 0.09);
+}
+
+/* Estado activo: barra de acento + fondo teñido */
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"]:has(input:checked),
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"][data-selected] {
+    background: rgba(143, 196, 240, 0.20);
+    border-color: rgba(143, 196, 240, 0.28);
+    border-left-color: #8fc4f0;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"]:has(input:checked) p,
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"][data-selected] p {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"]:has(input:focus-visible),
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"][data-focus-visible] {
+    outline: 2px solid #8fc4f0;
+    outline-offset: 1px;
+}
+
+/* Iconos Material de los ítems */
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"] p span[role="img"] {
+    font-size: 1.25rem;
+    margin-right: 0.35rem;
+    vertical-align: -0.2em;
+    color: inherit !important;
 }
 
 section[data-testid="stSidebar"] div.stButton > button {
     background: rgba(255, 255, 255, 0.12) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    padding: 0.55rem 0.75rem !important;
+    justify-content: center;
 }
 
 section[data-testid="stSidebar"] div.stButton > button:hover {
-    background: rgba(255, 255, 255, 0.2) !important;
+    background: rgba(255, 255, 255, 0.22) !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+section[data-testid="stSidebar"] div.stButton > button:focus-visible {
+    outline: 2px solid #8fc4f0 !important;
+    outline-offset: 1px;
+}
+
+/* Cabeceras de sección de la barra lateral */
+.pcge-side-section {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #9dbad6 !important;
+    margin: 1.1rem 0 0.45rem 0.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pcge-side-brand + .pcge-side-section,
+.pcge-side-brand ~ .pcge-side-section:first-of-type {
+    margin-top: 0.3rem;
+    padding-top: 0.2rem;
+    border-top: none;
 }
 
 .pcge-side-brand {
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 4px solid #8fc4f0;
     border-radius: 12px;
-    padding: 0.75rem 0.9rem;
-    margin-bottom: 0.85rem;
+    padding: 0.8rem 0.9rem;
+    margin-bottom: 0.6rem;
 }
 
 .pcge-side-title {
-    font-size: 1.08rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: #ffffff !important;
     letter-spacing: -0.01em;
+    line-height: 1.2;
 }
 
 .pcge-side-sub {
     font-size: 0.74rem;
     color: #b9d1ea !important;
-    margin-top: 0.12rem;
+    margin-top: 0.2rem;
+}
+
+/* Tipo de cambio vigente (barra lateral) */
+.pcge-side-tc {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+}
+
+.pcge-side-tc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #ffffff !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.pcge-side-tc-row b {
+    color: #8fc4f0 !important;
+    letter-spacing: 0.04em;
+}
+
+.pcge-side-tc-row span {
+    color: #b9d1ea !important;
+    font-size: 0.74rem;
+}
+
+/* Progreso del caso */
+section[data-testid="stSidebar"] [data-testid="stProgress"] > div > div {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stProgress"] [role="progressbar"] > div,
+section[data-testid="stSidebar"] [data-testid="stProgress"] div[data-baseweb="progress-bar"] > div > div {
+    background-color: #8fc4f0 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] ul {
+    padding-left: 1.1rem;
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+/* Barra lateral estrecha */
+@media (max-width: 640px) {
+    section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"] {
+        padding: 0.55rem 0.6rem !important;
+    }
+    section[data-testid="stSidebar"] div[role="radiogroup"] label[data-testid="stRadioOption"] p {
+        font-size: 0.86rem;
+    }
 }
 
 /* Botones e inputs nativos */
@@ -759,45 +896,61 @@ def _fmt_fin(monto: Decimal) -> str:
     return f"{monto:,.2f}" if monto >= Decimal("0.00") else f"({abs(monto):,.2f})"
 
 
-def render_tabla_balance_html(balance: BalanceGeneral) -> None:
-    """Dibuja un Balance General en formato tabla financiera limpia con subtotales."""
-    filas: list[str] = []
+def _celda_eq(monto: Decimal, tipo_cambio: TipoCambio | None, parentesis: bool = False) -> str:
+    """Celda de equivalente (vacía si no hay tipo de cambio, para no alterar el HTML en 'Solo PEN')."""
+    if tipo_cambio is None:
+        return ""
+    eq = convertir_desde_pen(monto, tipo_cambio.tasa)
+    texto = f"({eq:,.2f})" if parentesis else _fmt_fin(eq)
+    return f'<td class="num">{texto}</td>'
 
-    filas.append('<tr class="sec-head"><td colspan="2">Activo</td></tr>')
+
+def render_tabla_balance_html(balance: BalanceGeneral, tipo_cambio: TipoCambio | None = None) -> None:
+    """Dibuja un Balance General en formato tabla financiera limpia con subtotales.
+
+    Con ``tipo_cambio`` añade una columna de equivalente en esa moneda (convertir_desde_pen).
+    """
+    filas: list[str] = []
+    span = 2 if tipo_cambio is None else 3
+    eq = lambda m: _celda_eq(m, tipo_cambio)  # noqa: E731
+
+    filas.append(f'<tr class="sec-head"><td colspan="{span}">Activo</td></tr>')
     for l in balance.activos:
         etiq = f"{l.cuenta_codigo} {l.cuenta_nombre}"
         if l.nota and not l.nota.startswith("Cuenta correctora"):
             etiq += f" ({l.nota})"
-        filas.append(f'<tr><td>{html.escape(etiq)}</td><td class="num">{_fmt_fin(l.monto)}</td></tr>')
+        filas.append(f'<tr><td>{html.escape(etiq)}</td><td class="num">{_fmt_fin(l.monto)}</td>{eq(l.monto)}</tr>')
     filas.append(
-        f'<tr class="sub-row"><td>Total activo</td><td class="num">{_fmt_fin(balance.total_activo)}</td></tr>'
+        f'<tr class="sub-row"><td>Total activo</td><td class="num">{_fmt_fin(balance.total_activo)}</td>{eq(balance.total_activo)}</tr>'
     )
 
-    filas.append('<tr class="sec-head"><td colspan="2">Pasivo</td></tr>')
+    filas.append(f'<tr class="sec-head"><td colspan="{span}">Pasivo</td></tr>')
     for l in balance.pasivos:
         etiq = f"{l.cuenta_codigo} {l.cuenta_nombre}"
-        filas.append(f'<tr><td>{html.escape(etiq)}</td><td class="num">{_fmt_fin(l.monto)}</td></tr>')
+        filas.append(f'<tr><td>{html.escape(etiq)}</td><td class="num">{_fmt_fin(l.monto)}</td>{eq(l.monto)}</tr>')
     filas.append(
-        f'<tr class="sub-row"><td>Total pasivo</td><td class="num">{_fmt_fin(balance.total_pasivo)}</td></tr>'
+        f'<tr class="sub-row"><td>Total pasivo</td><td class="num">{_fmt_fin(balance.total_pasivo)}</td>{eq(balance.total_pasivo)}</tr>'
     )
 
-    filas.append('<tr class="sec-head"><td colspan="2">Patrimonio</td></tr>')
+    filas.append(f'<tr class="sec-head"><td colspan="{span}">Patrimonio</td></tr>')
     for l in balance.patrimonio:
         etiq = f"{l.cuenta_codigo} {l.cuenta_nombre}"
         if l.nota and balance.titulo == "Balance Final":
             etiq += f" ({l.nota})"
-        filas.append(f'<tr><td>{html.escape(etiq)}</td><td class="num">{_fmt_fin(l.monto)}</td></tr>')
+        filas.append(f'<tr><td>{html.escape(etiq)}</td><td class="num">{_fmt_fin(l.monto)}</td>{eq(l.monto)}</tr>')
     filas.append(
-        f'<tr class="sub-row"><td>Total patrimonio</td><td class="num">{_fmt_fin(balance.total_patrimonio)}</td></tr>'
+        f'<tr class="sub-row"><td>Total patrimonio</td><td class="num">{_fmt_fin(balance.total_patrimonio)}</td>{eq(balance.total_patrimonio)}</tr>'
     )
+    total_pp = balance.total_pasivo + balance.total_patrimonio
     filas.append(
         f'<tr class="grand-row"><td>Total pasivo y patrimonio</td>'
-        f'<td class="num">{_fmt_fin(balance.total_pasivo + balance.total_patrimonio)}</td></tr>'
+        f'<td class="num">{_fmt_fin(total_pp)}</td>{eq(total_pp)}</tr>'
     )
 
+    col_eq = "" if tipo_cambio is None else f"<th class='num'>Equivalente {html.escape(tipo_cambio.moneda)}</th>"
     st.markdown(
         '<div class="pcge-fin-wrap"><table class="pcge-fin-table">'
-        "<thead><tr><th>Partida</th><th class='num'>Importe (S/)</th></tr></thead>"
+        f"<thead><tr><th>Partida</th><th class='num'>Importe (S/)</th>{col_eq}</tr></thead>"
         f"<tbody>{''.join(filas)}</tbody>"
         "</table></div>",
         unsafe_allow_html=True,

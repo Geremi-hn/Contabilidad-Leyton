@@ -1,0 +1,4860 @@
+{
+"Supuestos": [
+[
+"SUPUESTOS Y ACLARACIONES – Caso Integral Excel",
+"General",
+true,
+"001B365D"
+],
+[
+"Operaciones del enunciado: 5 (excluidas: ③) | Asientos: 4 | Referencias en el mayor: completas | Flujo de efectivo: saldo final = saldo cuenta 10",
+"General",
+true,
+"00E2EFDA"
+],
+[
+"Puntos del Balance Inicial (sin asiento de apertura)",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Letra",
+"General",
+true,
+"002F5597"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Descripción",
+"General",
+true,
+"002F5597"
+],
+[
+"Lado",
+"General",
+true,
+"002F5597"
+],
+[
+"Monto (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"A",
+"General",
+false,
+"00000000"
+],
+[
+"10",
+"General",
+false,
+"00000000"
+],
+[
+"Efectivo (Dato directo del balance inicial)",
+"General",
+false,
+"00000000"
+],
+[
+"DEBE",
+"General",
+false,
+"00000000"
+],
+[
+20000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"B",
+"General",
+false,
+"00000000"
+],
+[
+"12",
+"General",
+false,
+"00000000"
+],
+[
+"Cuentas por cobrar (Dato directo del balance inicial)",
+"General",
+false,
+"00000000"
+],
+[
+"DEBE",
+"General",
+false,
+"00000000"
+],
+[
+4000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"C",
+"General",
+false,
+"00000000"
+],
+[
+"20",
+"General",
+false,
+"00000000"
+],
+[
+"Mercaderías (Dato directo del balance inicial)",
+"General",
+false,
+"00000000"
+],
+[
+"DEBE",
+"General",
+false,
+"00000000"
+],
+[
+10000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"D",
+"General",
+false,
+"00000000"
+],
+[
+"33",
+"General",
+false,
+"00000000"
+],
+[
+"Propiedad, planta y equipo (Dato directo del balance inicial)",
+"General",
+false,
+"00000000"
+],
+[
+"DEBE",
+"General",
+false,
+"00000000"
+],
+[
+12000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"E",
+"General",
+false,
+"00000000"
+],
+[
+"39",
+"General",
+false,
+"00000000"
+],
+[
+"Depreciación acumulada (Dato directo del balance inicial)",
+"General",
+false,
+"00000000"
+],
+[
+"HABER",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"F",
+"General",
+false,
+"00000000"
+],
+[
+"42",
+"General",
+false,
+"00000000"
+],
+[
+"Cuentas por pagar (Dato directo del balance inicial)",
+"General",
+false,
+"00000000"
+],
+[
+"HABER",
+"General",
+false,
+"00000000"
+],
+[
+6000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"G",
+"General",
+false,
+"00000000"
+],
+[
+"59",
+"General",
+false,
+"00000000"
+],
+[
+"Resultados acumulados (Dato directo del balance inicial)",
+"General",
+false,
+"00000000"
+],
+[
+"HABER",
+"General",
+false,
+"00000000"
+],
+[
+3000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"H",
+"General",
+false,
+"00000000"
+],
+[
+"50",
+"General",
+false,
+"00000000"
+],
+[
+"Capital social (despejado) (Despeje: Activo (46000.00) - Pasivo y correctoras (11000.00) = 35000.00)",
+"General",
+false,
+"00000000"
+],
+[
+"HABER",
+"General",
+false,
+"00000000"
+],
+[
+35000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Supuestos y aclaraciones del caso y ratios",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"#",
+"General",
+true,
+"002F5597"
+],
+[
+"Categoría",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Origen",
+"General",
+true,
+"002F5597"
+],
+[
+"Descripción",
+"General",
+true,
+"002F5597"
+],
+[
+1,
+"General",
+false,
+"00000000"
+],
+[
+"EFECTIVO_DEFAULT",
+"General",
+false,
+"00000000"
+],
+[
+"①",
+"General",
+false,
+"00000000"
+],
+[
+"Automático",
+"General",
+false,
+"00000000"
+],
+[
+"La compra ① no indica crédito expreso; se asume en efectivo (cuenta 10) según la regla 4B.",
+"General",
+false,
+"00000000"
+],
+[
+2,
+"General",
+false,
+"00000000"
+],
+[
+"EFECTIVO_DEFAULT",
+"General",
+false,
+"00000000"
+],
+[
+"②",
+"General",
+false,
+"00000000"
+],
+[
+"Automático",
+"General",
+false,
+"00000000"
+],
+[
+"La venta ② no indica crédito expreso; se asume en efectivo (cuenta 10) según la regla 4B.",
+"General",
+false,
+"00000000"
+],
+[
+3,
+"General",
+false,
+"00000000"
+],
+[
+"RATIOS_NOTA",
+"General",
+false,
+"00000000"
+],
+[
+"UDI",
+"General",
+false,
+"00000000"
+],
+[
+"Automático",
+"General",
+false,
+"00000000"
+],
+[
+"No hay impuesto a la renta en el caso; UDI = UAI (utilidad del ejercicio del EGP).",
+"General",
+false,
+"00000000"
+]
+],
+"Balance inicial": [
+[
+"BALANCE INICIAL – Caso Integral Excel",
+"General",
+true,
+"001B365D"
+],
+[
+"ACTIVO",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Monto (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Nota",
+"General",
+true,
+"002F5597"
+],
+[
+"10",
+"General",
+false,
+"00000000"
+],
+[
+"Efectivo y equivalentes de efectivo",
+"General",
+false,
+"00000000"
+],
+[
+20000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"12",
+"General",
+false,
+"00000000"
+],
+[
+"Cuentas por cobrar comerciales - Terceros",
+"General",
+false,
+"00000000"
+],
+[
+4000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"20",
+"General",
+false,
+"00000000"
+],
+[
+"Mercaderías",
+"General",
+false,
+"00000000"
+],
+[
+10000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"33",
+"General",
+false,
+"00000000"
+],
+[
+"Propiedad, planta y equipo",
+"General",
+false,
+"00000000"
+],
+[
+12000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"39",
+"General",
+false,
+"00000000"
+],
+[
+"Depreciación y amortización acumulados",
+"General",
+false,
+"00000000"
+],
+[
+-2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Cuenta correctora (disminuye el Activo)",
+"General",
+false,
+"00000000"
+],
+[
+"Total Activo",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C5:C9)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"PASIVO",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Monto (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Nota",
+"General",
+true,
+"002F5597"
+],
+[
+"42",
+"General",
+false,
+"00000000"
+],
+[
+"Cuentas por pagar comerciales - Terceros",
+"General",
+false,
+"00000000"
+],
+[
+6000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total Pasivo",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C14:C14)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"PATRIMONIO",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Monto (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Nota",
+"General",
+true,
+"002F5597"
+],
+[
+"50",
+"General",
+false,
+"00000000"
+],
+[
+"Capital",
+"General",
+false,
+"00000000"
+],
+[
+35000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"59",
+"General",
+false,
+"00000000"
+],
+[
+"Resultados acumulados",
+"General",
+false,
+"00000000"
+],
+[
+3000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total Patrimonio",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C19:C20)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total Pasivo + Patrimonio",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=C15+C21",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"A = P + Pt",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"Diferencia de cuadre (Activo − Pasivo − Patrimonio)",
+"General",
+true,
+"00000000"
+],
+[
+"=C10-C23",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"Debe ser 0.00",
+"General",
+false,
+"00000000"
+]
+],
+"Asientos": [
+[
+"LIBRO DIARIO / ASIENTOS (4) – Caso Integral Excel",
+"General",
+true,
+"001B365D"
+],
+[
+"Operación ① – Por la compra de mercaderías",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Explicación del monto",
+"General",
+true,
+"002F5597"
+],
+[
+"20",
+"General",
+false,
+"00000000"
+],
+[
+"Mercaderías",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Valor de compra directo del enunciado",
+"General",
+false,
+"00000000"
+],
+[
+"40",
+"General",
+false,
+"00000000"
+],
+[
+"Tributos, contraprestaciones y aportes por pagar",
+"General",
+false,
+"00000000"
+],
+[
+360,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"IGV compras 18% × 2000.00 (crédito fiscal)",
+"General",
+false,
+"00000000"
+],
+[
+"60",
+"General",
+false,
+"00000000"
+],
+[
+"Compras",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Registro de compra en tránsito (base 2000.00)",
+"General",
+false,
+"00000000"
+],
+[
+"61",
+"General",
+false,
+"00000000"
+],
+[
+"Variación de inventarios",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Variación de existencias en tránsito (base 2000.00)",
+"General",
+false,
+"00000000"
+],
+[
+"60",
+"General",
+false,
+"00000000"
+],
+[
+"Compras",
+"General",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Salda cuenta de tránsito 60 (saldo neto 0)",
+"General",
+false,
+"00000000"
+],
+[
+"61",
+"General",
+false,
+"00000000"
+],
+[
+"Variación de inventarios",
+"General",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Salda cuenta de tránsito 61 (saldo neto 0)",
+"General",
+false,
+"00000000"
+],
+[
+"10",
+"General",
+false,
+"00000000"
+],
+[
+"Efectivo y equivalentes de efectivo",
+"General",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+2360,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Cobro/pago en efectivo (total compra 2360.00 = base 2000.00 + IGV 360.00)",
+"General",
+false,
+"00000000"
+],
+[
+"Sumas iguales (①)",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C5:C11)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D5:D11)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Cuadrado",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"Operación ② – Por la venta de mercaderías",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Explicación del monto",
+"General",
+true,
+"002F5597"
+],
+[
+"10",
+"General",
+false,
+"00000000"
+],
+[
+"Efectivo y equivalentes de efectivo",
+"General",
+false,
+"00000000"
+],
+[
+5900,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Cobro/pago en efectivo (total venta 5900.00 = base 5000.00 + IGV 900.00)",
+"General",
+false,
+"00000000"
+],
+[
+"70",
+"General",
+false,
+"00000000"
+],
+[
+"Ventas",
+"General",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Valor de venta directo del enunciado",
+"General",
+false,
+"00000000"
+],
+[
+"40",
+"General",
+false,
+"00000000"
+],
+[
+"Tributos, contraprestaciones y aportes por pagar",
+"General",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+900,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"IGV ventas 18% × 5000.00 (débito fiscal)",
+"General",
+false,
+"00000000"
+],
+[
+"69",
+"General",
+false,
+"00000000"
+],
+[
+"Costo de ventas",
+"General",
+false,
+"00000000"
+],
+[
+2500,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Costo de ventas de la operación ②",
+"General",
+false,
+"00000000"
+],
+[
+"20",
+"General",
+false,
+"00000000"
+],
+[
+"Mercaderías",
+"General",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+2500,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Salida de existencias por venta ②",
+"General",
+false,
+"00000000"
+],
+[
+"Sumas iguales (②)",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C16:C20)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D16:D20)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Cuadrado",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"Operación ④ – Compra equipo",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Explicación del monto",
+"General",
+true,
+"002F5597"
+],
+[
+"33",
+"General",
+false,
+"00000000"
+],
+[
+"Propiedad, planta y equipo",
+"General",
+false,
+"00000000"
+],
+[
+3000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Equipo",
+"General",
+false,
+"00000000"
+],
+[
+"40",
+"General",
+false,
+"00000000"
+],
+[
+"Tributos, contraprestaciones y aportes por pagar",
+"General",
+false,
+"00000000"
+],
+[
+540,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"IGV",
+"General",
+false,
+"00000000"
+],
+[
+"10",
+"General",
+false,
+"00000000"
+],
+[
+"Efectivo y equivalentes de efectivo",
+"General",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+3540,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Pago",
+"General",
+false,
+"00000000"
+],
+[
+"Sumas iguales (④)",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C25:C27)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D25:D27)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Cuadrado",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"Operación ⑤ – Préstamo recibido",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Explicación del monto",
+"General",
+true,
+"002F5597"
+],
+[
+"10",
+"General",
+false,
+"00000000"
+],
+[
+"Efectivo y equivalentes de efectivo",
+"General",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Desembolso",
+"General",
+false,
+"00000000"
+],
+[
+"45",
+"General",
+false,
+"00000000"
+],
+[
+"Obligaciones financieras",
+"General",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Deuda",
+"General",
+false,
+"00000000"
+],
+[
+"Sumas iguales (⑤)",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C32:C33)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D32:D33)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Cuadrado",
+"General",
+true,
+"00E9EDF4"
+]
+],
+"Libro mayor": [
+[
+"LIBRO MAYOR (CUENTAS T) – Caso Integral Excel",
+"General",
+true,
+"001B365D"
+],
+[
+"10 – Efectivo y equivalentes de efectivo",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"12 – Cuentas por cobrar comerciales - Terceros",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"SI (A)",
+"General",
+false,
+"00000000"
+],
+[
+20000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"①",
+"General",
+false,
+"00000000"
+],
+[
+2360,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"SI (B)",
+"General",
+false,
+"00000000"
+],
+[
+4000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"②",
+"General",
+false,
+"00000000"
+],
+[
+5900,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"④",
+"General",
+false,
+"00000000"
+],
+[
+3540,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"⑤",
+"General",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(B5:B7)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D5:D7)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(G5:G7)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(I5:I7)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(B8-D8)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"DEUDOR",
+"General",
+true,
+"00000000"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(G8-I8)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"DEUDOR",
+"General",
+true,
+"00000000"
+],
+[
+"20 – Mercaderías",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"33 – Propiedad, planta y equipo",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"SI (C)",
+"General",
+false,
+"00000000"
+],
+[
+10000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"②",
+"General",
+false,
+"00000000"
+],
+[
+2500,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"SI (D)",
+"General",
+false,
+"00000000"
+],
+[
+12000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"①",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"④",
+"General",
+false,
+"00000000"
+],
+[
+3000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(B13:B14)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D13:D14)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(G13:G14)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(I13:I14)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(B15-D15)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"DEUDOR",
+"General",
+true,
+"00000000"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(G15-I15)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"DEUDOR",
+"General",
+true,
+"00000000"
+],
+[
+"39 – Depreciación y amortización acumulados",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"40 – Tributos, contraprestaciones y aportes por pagar",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"SI (E)",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"①",
+"General",
+false,
+"00000000"
+],
+[
+360,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"②",
+"General",
+false,
+"00000000"
+],
+[
+900,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"④",
+"General",
+false,
+"00000000"
+],
+[
+540,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(B20:B21)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D20:D21)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(G20:G21)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(I20:I21)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(B22-D22)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"ACREEDOR",
+"General",
+true,
+"00000000"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(G22-I22)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"SALDADO",
+"General",
+true,
+"00000000"
+],
+[
+"42 – Cuentas por pagar comerciales - Terceros",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"45 – Obligaciones financieras",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"SI (F)",
+"General",
+false,
+"00000000"
+],
+[
+6000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"⑤",
+"General",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(B27:B27)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D27:D27)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(G27:G27)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(I27:I27)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(B28-D28)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"ACREEDOR",
+"General",
+true,
+"00000000"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(G28-I28)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"ACREEDOR",
+"General",
+true,
+"00000000"
+],
+[
+"50 – Capital",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"60 – Compras",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"SI (H)",
+"General",
+false,
+"00000000"
+],
+[
+35000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"①",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"①",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(B33:B33)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D33:D33)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(G33:G33)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(I33:I33)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(B34-D34)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"ACREEDOR",
+"General",
+true,
+"00000000"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(G34-I34)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"SALDADO",
+"General",
+true,
+"00000000"
+],
+[
+"61 – Variación de inventarios",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"69 – Costo de ventas",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"①",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"①",
+"General",
+false,
+"00000000"
+],
+[
+2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"②",
+"General",
+false,
+"00000000"
+],
+[
+2500,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(B39:B39)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D39:D39)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(G39:G39)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(I39:I39)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(B40-D40)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"SALDADO",
+"General",
+true,
+"00000000"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(G40-I40)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"DEUDOR",
+"General",
+true,
+"00000000"
+],
+[
+"70 – Ventas",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Debe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Haber (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"②",
+"General",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total D",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(B45:B45)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total H",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D45:D45)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Saldo",
+"General",
+true,
+"00000000"
+],
+[
+"=ABS(B46-D46)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"ACREEDOR",
+"General",
+true,
+"00000000"
+]
+],
+"EGP": [
+[
+"ESTADO DE GANANCIAS Y PÉRDIDAS – Caso Integral Excel",
+"General",
+true,
+"001B365D"
+],
+[
+"INGRESOS (Sin asientos de cierre)",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Monto (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"70",
+"General",
+false,
+"00000000"
+],
+[
+"Ventas",
+"General",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total Ingresos",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C5:C5)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"GASTOS (Incluye Costo de Ventas 69)",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Monto (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"69",
+"General",
+false,
+"00000000"
+],
+[
+"Costo de ventas",
+"General",
+false,
+"00000000"
+],
+[
+2500,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total Gastos",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C10:C10)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"EGP",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"RESULTADO DEL EJERCICIO (Utilidad / Pérdida)",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=C6-C11",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+]
+],
+"Balance final": [
+[
+"BALANCE FINAL – Caso Integral Excel",
+"General",
+true,
+"001B365D"
+],
+[
+"ACTIVO",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Monto (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Nota",
+"General",
+true,
+"002F5597"
+],
+[
+"10",
+"General",
+false,
+"00000000"
+],
+[
+"Efectivo y equivalentes de efectivo",
+"General",
+false,
+"00000000"
+],
+[
+25000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"12",
+"General",
+false,
+"00000000"
+],
+[
+"Cuentas por cobrar comerciales - Terceros",
+"General",
+false,
+"00000000"
+],
+[
+4000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"20",
+"General",
+false,
+"00000000"
+],
+[
+"Mercaderías",
+"General",
+false,
+"00000000"
+],
+[
+9500,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"33",
+"General",
+false,
+"00000000"
+],
+[
+"Propiedad, planta y equipo",
+"General",
+false,
+"00000000"
+],
+[
+15000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"39",
+"General",
+false,
+"00000000"
+],
+[
+"Depreciación y amortización acumulados",
+"General",
+false,
+"00000000"
+],
+[
+-2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Cuenta correctora (disminuye el Activo)",
+"General",
+false,
+"00000000"
+],
+[
+"Total Activo",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C5:C9)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"PASIVO",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Monto (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Nota",
+"General",
+true,
+"002F5597"
+],
+[
+"42",
+"General",
+false,
+"00000000"
+],
+[
+"Cuentas por pagar comerciales - Terceros",
+"General",
+false,
+"00000000"
+],
+[
+6000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"45",
+"General",
+false,
+"00000000"
+],
+[
+"Obligaciones financieras",
+"General",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Total Pasivo",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C14:C15)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"PATRIMONIO",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Cód.",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuenta",
+"General",
+true,
+"002F5597"
+],
+[
+"Monto (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Nota",
+"General",
+true,
+"002F5597"
+],
+[
+"50",
+"General",
+false,
+"00000000"
+],
+[
+"Capital",
+"General",
+false,
+"00000000"
+],
+[
+35000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"59",
+"General",
+false,
+"00000000"
+],
+[
+"Resultados acumulados",
+"General",
+false,
+"00000000"
+],
+[
+5500,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"SI 59 (S/ 3000.00) + Resultado del ejercicio (S/ 2500.00)",
+"General",
+false,
+"00000000"
+],
+[
+"Total Patrimonio",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(C20:C21)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Total Pasivo + Patrimonio",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=C16+C22",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"A = P + Pt",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"Diferencia de cuadre (Activo − Pasivo − Patrimonio)",
+"General",
+true,
+"00000000"
+],
+[
+"=C10-C24",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"Debe ser 0.00",
+"General",
+false,
+"00000000"
+]
+],
+"Flujo de efectivo": [
+[
+"ESTADO DE FLUJO DE EFECTIVO (Cuenta 10) – Caso Integral Excel",
+"General",
+true,
+"001B365D"
+],
+[
+"SI",
+"General",
+true,
+"00000000"
+],
+[
+"10",
+"General",
+true,
+"00000000"
+],
+[
+"SALDO INICIAL DE CAJA",
+"General",
+true,
+"00000000"
+],
+[
+20000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"A. Actividades de Operación",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Tipo",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Descripción",
+"General",
+true,
+"002F5597"
+],
+[
+"Importe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Entrada",
+"General",
+false,
+"00000000"
+],
+[
+"②",
+"General",
+false,
+"00000000"
+],
+[
+"Por la venta de mercaderías",
+"General",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Entrada",
+"General",
+false,
+"00000000"
+],
+[
+"②",
+"General",
+false,
+"00000000"
+],
+[
+"Por IGV",
+"General",
+false,
+"00000000"
+],
+[
+900,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Salida",
+"General",
+false,
+"00000000"
+],
+[
+"①",
+"General",
+false,
+"00000000"
+],
+[
+"Por la compra de mercaderías",
+"General",
+false,
+"00000000"
+],
+[
+-2000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Salida",
+"General",
+false,
+"00000000"
+],
+[
+"①, ④",
+"General",
+false,
+"00000000"
+],
+[
+"Pago de IGV",
+"General",
+false,
+"00000000"
+],
+[
+-900,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Saldo A. Actividades de Operación",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D7:D10)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"B. Actividades de Inversión",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Tipo",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Descripción",
+"General",
+true,
+"002F5597"
+],
+[
+"Importe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Salida",
+"General",
+false,
+"00000000"
+],
+[
+"④",
+"General",
+false,
+"00000000"
+],
+[
+"Compra equipo",
+"General",
+false,
+"00000000"
+],
+[
+-3000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Saldo B. Actividades de Inversión",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D15:D15)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"C. Actividades de Financiamiento",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Tipo",
+"General",
+true,
+"002F5597"
+],
+[
+"Ref.",
+"General",
+true,
+"002F5597"
+],
+[
+"Descripción",
+"General",
+true,
+"002F5597"
+],
+[
+"Importe (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Entrada",
+"General",
+false,
+"00000000"
+],
+[
+"⑤",
+"General",
+false,
+"00000000"
+],
+[
+"Préstamo recibido",
+"General",
+false,
+"00000000"
+],
+[
+5000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Saldo C. Actividades de Financiamiento",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=SUM(D20:D20)",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"FINAL",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"10",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"SALDO DE CAJA FINAL (SI + A + B + C)",
+"General",
+true,
+"00E9EDF4"
+],
+[
+"=D3+D11+D16+D21",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00E9EDF4"
+],
+[
+"Mayor",
+"General",
+false,
+"00000000"
+],
+[
+"10",
+"General",
+false,
+"00000000"
+],
+[
+"Saldo final Cuenta T (10) Efectivo",
+"General",
+false,
+"00000000"
+],
+[
+25000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Check",
+"General",
+true,
+"00000000"
+],
+[
+"Diferencia (Flujo − Cuenta 10)",
+"General",
+true,
+"00000000"
+],
+[
+"=D23-D24",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+]
+],
+"Ratios": [
+[
+"RATIOS FINANCIEROS – Caso Integral Excel",
+"General",
+true,
+"001B365D"
+],
+[
+"Tabla de clasificación de cuentas (Regla 13 – sin 19, 29 ni 39)",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Grupo",
+"General",
+true,
+"002F5597"
+],
+[
+"Cuentas y saldos",
+"General",
+true,
+"002F5597"
+],
+[
+"Total (S/)",
+"General",
+true,
+"002F5597"
+],
+[
+"Activo Circulante (AC)",
+"General",
+false,
+"00000000"
+],
+[
+"10 Efectivo y equivalentes de efectivo: S/ 25,000.00 | 12 Cuentas por cobrar comerciales - Terceros: S/ 4,000.00 | 20 Mercaderías: S/ 9,500.00",
+"General",
+false,
+"00000000"
+],
+[
+38500,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Activo No Circulante (ANC)",
+"General",
+false,
+"00000000"
+],
+[
+"33 Propiedad, planta y equipo: S/ 15,000.00",
+"General",
+false,
+"00000000"
+],
+[
+15000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Activo Total Ratios (AT)",
+"General",
+true,
+"00000000"
+],
+[
+"AC + ANC",
+"General",
+false,
+"00000000"
+],
+[
+"=C5+C6",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"Pasivo Circulante (PC)",
+"General",
+false,
+"00000000"
+],
+[
+"42 Cuentas por pagar comerciales - Terceros: S/ 6,000.00 | 45 Obligaciones financieras: S/ 5,000.00",
+"General",
+false,
+"00000000"
+],
+[
+11000,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Pasivo No Circulante (PNC)",
+"General",
+false,
+"00000000"
+],
+[
+"—",
+"General",
+false,
+"00000000"
+],
+[
+0,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"Pasivo Total (PT)",
+"General",
+true,
+"00000000"
+],
+[
+"PC + PNC",
+"General",
+false,
+"00000000"
+],
+[
+"=C8+C9",
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+true,
+"00000000"
+],
+[
+"Patrimonio",
+"General",
+false,
+"00000000"
+],
+[
+"50 Capital: S/ 35,000.00 | 59 Resultados acumulados: S/ 5,500.00",
+"General",
+false,
+"00000000"
+],
+[
+40500,
+"\"S/ \"#,##0.00;-\"S/ \"#,##0.00;\"S/ \"0.00",
+false,
+"00000000"
+],
+[
+"AT Ratios = S/ 53,500.00 vs. Total Activo Balance Final = S/ 51,500.00 (los ratios excluyen estrictamente 19, 29 y 39).",
+"General",
+true,
+"00E2EFDA"
+],
+[
+"Grupo: LIQUIDEZ",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ratio",
+"General",
+true,
+"002F5597"
+],
+[
+"Fórmula",
+"General",
+true,
+"002F5597"
+],
+[
+"Cálculo",
+"General",
+true,
+"002F5597"
+],
+[
+"Resultado",
+"General",
+true,
+"002F5597"
+],
+[
+"Óptimo",
+"General",
+true,
+"002F5597"
+],
+[
+"Cumple",
+"General",
+true,
+"002F5597"
+],
+[
+"Interpretación",
+"General",
+true,
+"002F5597"
+],
+[
+"Razón Circulante (RC)",
+"General",
+true,
+"00000000"
+],
+[
+"AC / PC",
+"General",
+false,
+"00000000"
+],
+[
+"38500.00 / 11000.00",
+"General",
+false,
+"00000000"
+],
+[
+"3.50",
+"General",
+true,
+"00000000"
+],
+[
+"1,5 < RC < 2,0",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"Por cada S/ 1.00 de deuda a corto plazo se tienen S/ 3.50 de activo circulante (fuera del rango óptimo 1.5–2.0).",
+"General",
+false,
+"00000000"
+],
+[
+"Razón o Prueba Ácida (PA)",
+"General",
+true,
+"00000000"
+],
+[
+"(AC − E) / PC",
+"General",
+false,
+"00000000"
+],
+[
+"(38500.00 − 9500.00) / 11000.00",
+"General",
+false,
+"00000000"
+],
+[
+"2.64",
+"General",
+true,
+"00000000"
+],
+[
+"PA ≈ 1 (cercano a 1)",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"Sin depender de existencias (20), se dispone de S/ 2.64 por cada S/ 1.00 de PC (alejado de 1).",
+"General",
+false,
+"00000000"
+],
+[
+"Razón de Efectivo (REf)",
+"General",
+true,
+"00000000"
+],
+[
+"Ef / PC",
+"General",
+false,
+"00000000"
+],
+[
+"25000.00 / 11000.00",
+"General",
+false,
+"00000000"
+],
+[
+"2.27",
+"General",
+true,
+"00000000"
+],
+[
+"≈ 0,6 (cercano a 0,6)",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"El efectivo (10) cubre S/ 2.27 por cada S/ 1.00 de deuda circulante (distinto de 0.6).",
+"General",
+false,
+"00000000"
+],
+[
+"Capital de Trabajo (KT)",
+"General",
+true,
+"00000000"
+],
+[
+"AC − PC",
+"General",
+false,
+"00000000"
+],
+[
+"38500.00 − 11000.00",
+"General",
+false,
+"00000000"
+],
+[
+"S/ 27,500.00",
+"General",
+true,
+"00000000"
+],
+[
+"KT > 0",
+"General",
+false,
+"00000000"
+],
+[
+"Sí",
+"General",
+false,
+"00000000"
+],
+[
+"El excedente de activo circulante sobre pasivo circulante es S/ 27,500.00 (positivo, cumple).",
+"General",
+false,
+"00000000"
+],
+[
+"Grupo: SOLIDEZ",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ratio",
+"General",
+true,
+"002F5597"
+],
+[
+"Fórmula",
+"General",
+true,
+"002F5597"
+],
+[
+"Cálculo",
+"General",
+true,
+"002F5597"
+],
+[
+"Resultado",
+"General",
+true,
+"002F5597"
+],
+[
+"Óptimo",
+"General",
+true,
+"002F5597"
+],
+[
+"Cumple",
+"General",
+true,
+"002F5597"
+],
+[
+"Interpretación",
+"General",
+true,
+"002F5597"
+],
+[
+"Razón de endeudamiento (RE)",
+"General",
+true,
+"00000000"
+],
+[
+"PT / AT",
+"General",
+false,
+"00000000"
+],
+[
+"11000.00 / 53500.00",
+"General",
+false,
+"00000000"
+],
+[
+"0.21",
+"General",
+true,
+"00000000"
+],
+[
+"0,4 < RE < 0,6",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"El 21.00% del activo total está financiado por terceros (fuera del rango 0.4–0.6).",
+"General",
+false,
+"00000000"
+],
+[
+"Endeudamiento sobre el Patrimonio (ESPA)",
+"General",
+true,
+"00000000"
+],
+[
+"PT / Patrimonio",
+"General",
+false,
+"00000000"
+],
+[
+"11000.00 / 40500.00",
+"General",
+false,
+"00000000"
+],
+[
+"0.27",
+"General",
+true,
+"00000000"
+],
+[
+"ESPA < 0,3",
+"General",
+false,
+"00000000"
+],
+[
+"Sí",
+"General",
+false,
+"00000000"
+],
+[
+"Por cada S/ 1.00 de patrimonio, se adeudan S/ 0.27 (cumple < 0.3).",
+"General",
+false,
+"00000000"
+],
+[
+"Grupo: SOLVENCIA",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ratio",
+"General",
+true,
+"002F5597"
+],
+[
+"Fórmula",
+"General",
+true,
+"002F5597"
+],
+[
+"Cálculo",
+"General",
+true,
+"002F5597"
+],
+[
+"Resultado",
+"General",
+true,
+"002F5597"
+],
+[
+"Óptimo",
+"General",
+true,
+"002F5597"
+],
+[
+"Cumple",
+"General",
+true,
+"002F5597"
+],
+[
+"Interpretación",
+"General",
+true,
+"002F5597"
+],
+[
+"Razón de Gastos Financieros sobre ventas (RGFSV)",
+"General",
+true,
+"00000000"
+],
+[
+"GF / V",
+"General",
+false,
+"00000000"
+],
+[
+"No aplica: falta Gastos financieros (67)",
+"General",
+false,
+"00000000"
+],
+[
+"No aplica: falta Gastos financieros (67)",
+"General",
+true,
+"00000000"
+],
+[
+"RGFSV < 0,04",
+"General",
+false,
+"00000000"
+],
+[
+"—",
+"General",
+false,
+"00000000"
+],
+[
+"No aplica: falta Gastos financieros (67)",
+"General",
+false,
+"00000000"
+],
+[
+"Cobertura de Gastos Financieros (CGF)",
+"General",
+true,
+"00000000"
+],
+[
+"UAIEI / GF",
+"General",
+false,
+"00000000"
+],
+[
+"No aplica: falta Gastos financieros (67)",
+"General",
+false,
+"00000000"
+],
+[
+"No aplica: falta Gastos financieros (67)",
+"General",
+true,
+"00000000"
+],
+[
+"Lo más alto posible",
+"General",
+false,
+"00000000"
+],
+[
+"—",
+"General",
+false,
+"00000000"
+],
+[
+"No aplica: falta Gastos financieros (67)",
+"General",
+false,
+"00000000"
+],
+[
+"Grupo: ACTIVIDAD",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ratio",
+"General",
+true,
+"002F5597"
+],
+[
+"Fórmula",
+"General",
+true,
+"002F5597"
+],
+[
+"Cálculo",
+"General",
+true,
+"002F5597"
+],
+[
+"Resultado",
+"General",
+true,
+"002F5597"
+],
+[
+"Óptimo",
+"General",
+true,
+"002F5597"
+],
+[
+"Cumple",
+"General",
+true,
+"002F5597"
+],
+[
+"Interpretación",
+"General",
+true,
+"002F5597"
+],
+[
+"Rotación de Inventarios (RI)",
+"General",
+true,
+"00000000"
+],
+[
+"CV / Inventario promedio",
+"General",
+false,
+"00000000"
+],
+[
+"2500.00 / 9750.00",
+"General",
+false,
+"00000000"
+],
+[
+"0.26",
+"General",
+true,
+"00000000"
+],
+[
+"Lo más alto posible",
+"General",
+false,
+"00000000"
+],
+[
+"Sí",
+"General",
+false,
+"00000000"
+],
+[
+"El inventario rotó 0.26 veces en el periodo.",
+"General",
+false,
+"00000000"
+],
+[
+"Días de rotación de inventarios (DRI)",
+"General",
+true,
+"00000000"
+],
+[
+"365 / RI",
+"General",
+false,
+"00000000"
+],
+[
+"365 / 0.26",
+"General",
+false,
+"00000000"
+],
+[
+"1403.85 días",
+"General",
+true,
+"00000000"
+],
+[
+"Bajo",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"Las existencias permanecen en promedio 1403.85 días antes de venderse.",
+"General",
+false,
+"00000000"
+],
+[
+"Rotación de Cuentas por Cobrar (RCxC)",
+"General",
+true,
+"00000000"
+],
+[
+"V / CxC",
+"General",
+false,
+"00000000"
+],
+[
+"5000.00 / 4000.00",
+"General",
+false,
+"00000000"
+],
+[
+"1.25",
+"General",
+true,
+"00000000"
+],
+[
+"Lo más alto posible",
+"General",
+false,
+"00000000"
+],
+[
+"Sí",
+"General",
+false,
+"00000000"
+],
+[
+"Las cuentas por cobrar rotaron 1.25 veces.",
+"General",
+false,
+"00000000"
+],
+[
+"Días de rotación de CxC (DRCxC)",
+"General",
+true,
+"00000000"
+],
+[
+"365 / RCxC",
+"General",
+false,
+"00000000"
+],
+[
+"365 / 1.25",
+"General",
+false,
+"00000000"
+],
+[
+"292.00 días",
+"General",
+true,
+"00000000"
+],
+[
+"A lo más 60 días",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"Las ventas se cobraron en promedio cada 292.00 días (supera 60 días, no cumple).",
+"General",
+false,
+"00000000"
+],
+[
+"Rotación de Cuentas por Pagar (RCxP)",
+"General",
+true,
+"00000000"
+],
+[
+"CV / CxP",
+"General",
+false,
+"00000000"
+],
+[
+"2500.00 / 6000.00",
+"General",
+false,
+"00000000"
+],
+[
+"0.42",
+"General",
+true,
+"00000000"
+],
+[
+"Lo más bajo posible",
+"General",
+false,
+"00000000"
+],
+[
+"Sí",
+"General",
+false,
+"00000000"
+],
+[
+"Las cuentas por pagar rotaron 0.42 veces.",
+"General",
+false,
+"00000000"
+],
+[
+"Días de rotación de CxP (DRCxP)",
+"General",
+true,
+"00000000"
+],
+[
+"365 / RCxP",
+"General",
+false,
+"00000000"
+],
+[
+"365 / 0.42",
+"General",
+false,
+"00000000"
+],
+[
+"869.05 días",
+"General",
+true,
+"00000000"
+],
+[
+"A lo más 90 días",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"Se pagó a proveedores en promedio cada 869.05 días (supera 90 días, no cumple).",
+"General",
+false,
+"00000000"
+],
+[
+"Rotación de Activos Totales (RTA)",
+"General",
+true,
+"00000000"
+],
+[
+"V / AT",
+"General",
+false,
+"00000000"
+],
+[
+"5000.00 / 53500.00",
+"General",
+false,
+"00000000"
+],
+[
+"0.09",
+"General",
+true,
+"00000000"
+],
+[
+"Lo más alto posible",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"Cada S/ 1.00 de activo total generó S/ 0.09 en ventas.",
+"General",
+false,
+"00000000"
+],
+[
+"Grupo: RENTABILIDAD",
+"General",
+true,
+"00D9E1F2"
+],
+[
+"Ratio",
+"General",
+true,
+"002F5597"
+],
+[
+"Fórmula",
+"General",
+true,
+"002F5597"
+],
+[
+"Cálculo",
+"General",
+true,
+"002F5597"
+],
+[
+"Resultado",
+"General",
+true,
+"002F5597"
+],
+[
+"Óptimo",
+"General",
+true,
+"002F5597"
+],
+[
+"Cumple",
+"General",
+true,
+"002F5597"
+],
+[
+"Interpretación",
+"General",
+true,
+"002F5597"
+],
+[
+"Margen de Utilidad (MU)",
+"General",
+true,
+"00000000"
+],
+[
+"UDI / V",
+"General",
+false,
+"00000000"
+],
+[
+"2500.00 / 5000.00",
+"General",
+false,
+"00000000"
+],
+[
+"0.50 (50.00%)",
+"General",
+true,
+"00000000"
+],
+[
+"MU > COK (10.00%)",
+"General",
+false,
+"00000000"
+],
+[
+"Sí",
+"General",
+false,
+"00000000"
+],
+[
+"El margen neto sobre ventas fue de 50.00% frente a COK 10.00%: cumple (supera al COK).",
+"General",
+false,
+"00000000"
+],
+[
+"Rendimiento sobre los Activos (ROA)",
+"General",
+true,
+"00000000"
+],
+[
+"UDI / A",
+"General",
+false,
+"00000000"
+],
+[
+"2500.00 / 53500.00",
+"General",
+false,
+"00000000"
+],
+[
+"0.05 (4.67%)",
+"General",
+true,
+"00000000"
+],
+[
+"ROA > COK (10.00%)",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"El rendimiento sobre los activos (ROA) fue de 4.67% frente a COK 10.00%: no cumple (menor o igual al COK).",
+"General",
+false,
+"00000000"
+],
+[
+"Rendimiento sobre el Capital (ROK)",
+"General",
+true,
+"00000000"
+],
+[
+"UDI / K",
+"General",
+false,
+"00000000"
+],
+[
+"2500.00 / 35000.00",
+"General",
+false,
+"00000000"
+],
+[
+"0.07 (7.14%)",
+"General",
+true,
+"00000000"
+],
+[
+"ROK > COK (10.00%)",
+"General",
+false,
+"00000000"
+],
+[
+"No",
+"General",
+false,
+"00000000"
+],
+[
+"El rendimiento sobre el capital (ROK) fue de 7.14% frente a COK 10.00%: no cumple (menor o igual al COK).",
+"General",
+false,
+"00000000"
+]
+],
+"_merged": {
+"Supuestos": [
+"A15:E15",
+"A1:E1",
+"A2:E2",
+"A4:E4",
+"E17",
+"E18",
+"E19"
+],
+"Balance inicial": [
+"A12:D12",
+"A17:D17",
+"A1:D1",
+"A3:D3"
+],
+"Asientos": [
+"A14:E14",
+"A1:E1",
+"A23:E23",
+"A30:E30",
+"A3:E3"
+],
+"Libro mayor": [
+"A11:D11",
+"A18:D18",
+"A1:I1",
+"A25:D25",
+"A31:D31",
+"A37:D37",
+"A3:D3",
+"A43:D43",
+"F11:I11",
+"F18:I18",
+"F25:I25",
+"F31:I31",
+"F37:I37",
+"F3:I3"
+],
+"EGP": [
+"A1:C1",
+"A3:C3",
+"A8:C8"
+],
+"Balance final": [
+"A12:D12",
+"A18:D18",
+"A1:D1",
+"A3:D3"
+],
+"Flujo de efectivo": [
+"A13:D13",
+"A18:D18",
+"A1:D1",
+"A5:D5"
+],
+"Ratios": [
+"A12:G12",
+"A14:G14",
+"A1:G1",
+"A21:G21",
+"A26:G26",
+"A31:G31",
+"A3:G3",
+"A41:G41"
+]
+},
+"_widths": {
+"Supuestos": {
+"A": 52.0,
+"B": 20.0,
+"C": 52.0,
+"D": 14.0,
+"E": 52.0
+},
+"Balance inicial": {
+"A": 41.0,
+"B": 52.0,
+"C": 17.0,
+"D": 43.0
+},
+"Asientos": {
+"A": 52.0,
+"B": 52.0,
+"C": 17.0,
+"D": 17.0,
+"E": 52.0
+},
+"Libro mayor": {
+"A": 28.0,
+"B": 17.0,
+"C": 12.0,
+"D": 17.0,
+"E": 4.0,
+"F": 28.0,
+"G": 17.0,
+"H": 12.0,
+"I": 17.0
+},
+"EGP": {
+"A": 52.0,
+"B": 48.0,
+"C": 17.0
+},
+"Balance final": {
+"A": 39.0,
+"B": 52.0,
+"C": 17.0,
+"D": 52.0
+},
+"Flujo de efectivo": {
+"A": 52.0,
+"B": 12.0,
+"C": 42.0,
+"D": 17.0
+},
+"Ratios": {
+"A": 48.0,
+"B": 48.0,
+"C": 44.0,
+"D": 44.0,
+"E": 25.0,
+"F": 12.0,
+"G": 48.0
+}
+}
+}

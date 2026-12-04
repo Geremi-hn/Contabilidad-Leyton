@@ -11,10 +11,12 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.worksheet import Worksheet
 
+from contabilidad.domain.moneda import TipoCambio
 from contabilidad.engine.assumptions import PaqueteEstadosFinancieros
 from contabilidad.engine.cashflow import SeccionFlujo
 from contabilidad.engine.ratios import ReporteRatios
 from contabilidad.engine.statements import BalanceGeneral, LineaEstadoFinanciero
+from contabilidad.export.equivalentes import nota_tipo_cambio, secciones_equivalentes
 
 HOJAS_EXCEL = [
     "Supuestos",
@@ -447,11 +449,34 @@ def _llenar_hoja_ratios(ws: Worksheet, titulo: str, reporte: ReporteRatios) -> N
     _autoajustar_columnas(ws, ancho_min=12, ancho_max=48)
 
 
+def _llenar_hoja_equivalente(ws: Worksheet, paquete: PaqueteEstadosFinancieros, tc: TipoCambio) -> None:
+    """Hoja opcional con el equivalente en moneda extranjera (importes en S/ y en la moneda elegida)."""
+    fila = _aplicar_titulo(ws, 1, f"EQUIVALENTE EN {tc.moneda} – {paquete.titulo}", 3)
+    ws.merge_cells(start_row=fila, start_column=1, end_row=fila, end_column=3)
+    c = ws.cell(row=fila, column=1, value=nota_tipo_cambio(tc))
+    c.font = _FONT_NEGRITA
+    c.fill = _FILL_OK
+    c.border = _BORDE_CELDA
+    fila += 2
+    for seccion in secciones_equivalentes(paquete, tc):
+        fila = _aplicar_subtitulo(ws, fila, seccion.titulo, 3)
+        fila = _escribir_cabecera(ws, fila, ["Concepto", "Importe (S/)", f"Equivalente {tc.moneda}"])
+        for f in seccion.filas:
+            _estilar_celda(ws, fila, 1, f.etiqueta, es_total=f.es_total)
+            _estilar_celda(ws, fila, 2, float(f.monto_pen), moneda=True, es_total=f.es_total)
+            _estilar_celda(ws, fila, 3, float(f.equivalente), moneda=True, es_total=f.es_total)
+            ws.cell(row=fila, column=3).number_format = f'"{tc.moneda} "#,##0.00;-"{tc.moneda} "#,##0.00'
+            fila += 1
+        fila += 1
+    _autoajustar_columnas(ws)
+
+
 def generar_workbook_excel(
     paquete: PaqueteEstadosFinancieros,
     reporte_ratios: ReporteRatios,
+    tipo_cambio: TipoCambio | None = None,
 ) -> Workbook:
-    """Construye un libro openpyxl completo con las 8 hojas requeridas en la Fase 7."""
+    """Construye un libro openpyxl con las 8 hojas de la Fase 7 (+ hoja de equivalente si hay tipo de cambio)."""
     wb = Workbook()
     ws_supuestos = wb.active
     assert ws_supuestos is not None
@@ -469,15 +494,19 @@ def generar_workbook_excel(
     _llenar_hoja_balance(hojas["Balance final"], f"BALANCE FINAL – {paquete.titulo}", paquete.balance_final)
     _llenar_hoja_flujo(hojas["Flujo de efectivo"], paquete)
     _llenar_hoja_ratios(hojas["Ratios"], paquete.titulo, reporte_ratios)
+    if tipo_cambio is not None:
+        ws_eq = wb.create_sheet(title=f"Equivalente {tipo_cambio.moneda}")
+        _llenar_hoja_equivalente(ws_eq, paquete, tipo_cambio)
     return wb
 
 
 def exportar_excel_bytes(
     paquete: PaqueteEstadosFinancieros,
     reporte_ratios: ReporteRatios,
+    tipo_cambio: TipoCambio | None = None,
 ) -> bytes:
     """Genera el archivo .xlsx en memoria y devuelve sus bytes listos para descarga."""
-    wb = generar_workbook_excel(paquete, reporte_ratios)
+    wb = generar_workbook_excel(paquete, reporte_ratios, tipo_cambio)
     buffer = BytesIO()
     wb.save(buffer)
     return buffer.getvalue()
@@ -487,10 +516,11 @@ def exportar_excel_archivo(
     paquete: PaqueteEstadosFinancieros,
     reporte_ratios: ReporteRatios,
     ruta: Path | str,
+    tipo_cambio: TipoCambio | None = None,
 ) -> Path:
     """Guarda el libro .xlsx en la ruta indicada y la devuelve."""
     destino = Path(ruta)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    wb = generar_workbook_excel(paquete, reporte_ratios)
+    wb = generar_workbook_excel(paquete, reporte_ratios, tipo_cambio)
     wb.save(destino)
     return destino

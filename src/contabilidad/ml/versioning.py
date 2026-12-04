@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 
 from contabilidad.config import RUTA_SEED_OPERACIONES, obtener_ruta_modelos_ml
+from contabilidad.db.autorizacion import Actor, exigir_permiso
 from contabilidad.db.repositories import AprendizajeRepository, VersionModeloDB
+from contabilidad.domain.permisos import Permiso
 from contabilidad.ml.classifier import ModeloOperacionesML
 
 
@@ -46,12 +48,11 @@ class GestorModelosML:
         modelo.entrenar(textos, etiquetas, pesos)
         acc = modelo.evaluar_accuracy(textos, etiquetas)
 
-        tag = "v000" if not self.repo.listar_versiones() else self.repo.siguiente_version_tag()
-        ruta = self.models_dir / f"modelo_{tag}.joblib"
-        modelo.guardar(ruta)
-        return self.repo.guardar_version(
-            version_tag=tag,
-            ruta_artefacto=str(ruta),
+        # Bootstrap interno (sin sesión): v000 al arrancar. Tag y artefacto se reservan de forma atómica.
+        return self.repo._reservar_y_guardar_version(
+            models_dir=self.models_dir,
+            escribir_artefacto=modelo.guardar,
+            actor=None,
             num_ejemplos_total=len(textos),
             num_correcciones=0,
             accuracy_antes=acc,
@@ -73,8 +74,18 @@ class GestorModelosML:
         self._modelo_cache = (version.version_tag, version.ruta_artefacto, modelo)
         return modelo, version
 
-    def reentrenar_incremental(self, *, notas: str = "Reentrenamiento por retroalimentación") -> VersionModeloDB:
-        """Reentrena con semilla + ejemplos aprendidos, midiendo accuracy antes y después."""
+    def reentrenar_incremental(
+        self,
+        *,
+        notas: str = "Reentrenamiento por retroalimentación",
+        actor: Actor | None = None,
+    ) -> VersionModeloDB:
+        """Reentrena con semilla + ejemplos aprendidos, midiendo accuracy antes y después.
+
+        Solo inserta una versión nueva (nunca sobrescribe artefactos). Exige ml.aprender: ``actor`` es
+        obligatorio y se vuelve a validar aquí aunque el motor ya lo haya comprobado.
+        """
+        actor = exigir_permiso(self.repo.db, actor, Permiso.ML_APRENDER, "ml:reentrenar")
         modelo_anterior, _ = self.cargar_modelo_activo()
         textos_seed, etiquetas_seed, pesos_seed = self._cargar_semilla()
         ejemplos = self.repo.listar_ejemplos_activos()
@@ -97,44 +108,45 @@ class GestorModelosML:
         )
         acc_despues = nuevo_modelo.evaluar_accuracy(eval_textos, eval_etiquetas)
 
-        tag = self.repo.siguiente_version_tag()
-        ruta = self.models_dir / f"modelo_{tag}.joblib"
-        nuevo_modelo.guardar(ruta)
-
         num_correcciones = sum(1 for e in ejemplos if e.fue_corregido)
-        version = self.repo.guardar_version(
-            version_tag=tag,
-            ruta_artefacto=str(ruta),
+        version = self.repo.reservar_y_guardar_version(
+            models_dir=self.models_dir,
+            escribir_artefacto=nuevo_modelo.guardar,
             num_ejemplos_total=len(textos_seed) + len(ejemplos),
             num_correcciones=num_correcciones,
             accuracy_antes=round(acc_antes, 4),
             accuracy_despues=round(acc_despues, 4),
             notas=notas,
             activar=True,
+            actor=actor,
         )
         self._modelo_cache = (version.version_tag, version.ruta_artefacto, nuevo_modelo)
         return version
 
-    def restaurar_version(self, version_tag: str) -> VersionModeloDB:
-        """Activa una versión específica previamente guardada."""
+    def restaurar_version(self, version_tag: str, *, actor: Actor) -> VersionModeloDB:
+        """Activa una versión específica previamente guardada. Requiere ml.restaurar_version."""
+        actor = exigir_permiso(self.repo.db, actor, Permiso.ML_RESTAURAR_VERSION, f"ml:{version_tag}")
         self._modelo_cache = None
-        return self.repo.activar_version(version_tag)
+        return self.repo.activar_version(version_tag, actor=actor)
 
-    def restaurar_version_anterior(self) -> VersionModeloDB:
-        """Vuelve a la versión inmediatamente anterior a la activa."""
+    def restaurar_version_anterior(self, *, actor: Actor) -> VersionModeloDB:
+        """Vuelve a la versión inmediatamente anterior a la activa. Requiere ml.restaurar_version."""
+        actor = exigir_permiso(self.repo.db, actor, Permiso.ML_RESTAURAR_VERSION, "ml:anterior")
         self._modelo_cache = None
         versiones = self.repo.listar_versiones()
         if len(versiones) < 2:
             return self.asegurar_modelo_inicial()
         idx_actual = next((i for i, v in enumerate(versiones) if v.es_activa), 0)
         siguiente_idx = min(idx_actual + 1, len(versiones) - 1)
-        return self.repo.activar_version(versiones[siguiente_idx].version_tag)
+        return self.repo.activar_version(versiones[siguiente_idx].version_tag, actor=actor)
 
-    def borrar_aprendizaje(self) -> VersionModeloDB:
-        """Limpia los ejemplos aprendidos del usuario y restaura el modelo base v000."""
+    def borrar_aprendizaje(self, *, actor: Actor) -> VersionModeloDB:
+        """Limpia los ejemplos aprendidos del usuario y restaura el modelo base v000. Requiere ml.reset."""
+        actor = exigir_permiso(self.repo.db, actor, Permiso.ML_RESET, "ml:reset")
         self._modelo_cache = None
-        self.repo.desactivar_ejemplos()
+        self.repo.desactivar_ejemplos(actor=actor)
         versiones = self.repo.listar_versiones()
         if any(v.version_tag == "v000" for v in versiones):
-            return self.repo.activar_version("v000")
+            # Se vuelve a exigir ml.reset dentro de la activación (defensa en profundidad).
+            return self.repo._activar_version_interno("v000", actor=actor)
         return self.asegurar_modelo_inicial()
